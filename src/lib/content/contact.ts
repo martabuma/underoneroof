@@ -13,16 +13,25 @@ export function whatsappHref(number: string | null | undefined, message?: string
   return `https://wa.me/${digits}${text}`
 }
 
-export function instagramHref(handle: string | null | undefined): string | null {
-  const clean = handle?.trim().replace(/^@/, '')
-  return clean ? `https://instagram.com/${clean}` : null
+export function instagramHandle(value: string | null | undefined): string | null {
+  const handle = value
+    ?.trim()
+    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
+    .replace(/^@/, '')
+    .split(/[/?#]/)[0]
+  return handle || null
+}
+
+export function instagramHref(value: string | null | undefined): string | null {
+  const handle = instagramHandle(value)
+  return handle ? `https://instagram.com/${handle}` : null
 }
 
 export function contactLinks(settings: SiteSetting): ContactLinks {
   return {
     whatsapp: whatsappHref(settings.whatsappNumber, settings.whatsappMessage),
     instagram: instagramHref(settings.instagramHandle),
-    instagramHandle: settings.instagramHandle?.trim().replace(/^@/, '') || null,
+    instagramHandle: instagramHandle(settings.instagramHandle),
   }
 }
 

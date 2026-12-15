@@ -15,7 +15,7 @@ export const SiteSettings = landingGlobal({
           type: 'text',
           admin: { description: 'International format with country code, for example +84 912 345 678.' },
           validate: (value: string | null | undefined) =>
-            !value || /^\+?[\d\s()-]{8,20}$/.test(value) || 'Use digits with the country code, for example +84 912 345 678.',
+            !value || /^\+[1-9][\d\s-]{6,18}\d$/.test(value) || 'Start with + and the country code, without the leading 0, for example +84 912 345 678.',
         },
         {
           name: 'instagramHandle',
