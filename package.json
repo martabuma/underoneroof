@@ -29,6 +29,7 @@
     "cross-env": "^7.0.3",
     "embla-carousel-react": "^8.6.0",
     "graphql": "^16.8.1",
+    "libphonenumber-js": "^1.13.18",
     "lucide-react": "^1.92.0",
     "motion": "15.0.2",
     "next": "16.5.1",

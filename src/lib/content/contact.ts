@@ -1,3 +1,5 @@
+import { parsePhoneNumberFromString } from 'libphonenumber-js/min'
+
 import type { SiteSetting } from '@/payload-types'
 
 export type ContactLinks = {
@@ -6,20 +8,29 @@ export type ContactLinks = {
   instagramHandle: string | null
 }
 
+const INSTAGRAM_HANDLE = /^[A-Za-z0-9._]{1,30}$/
+const INSTAGRAM_PROFILE_URL = /^(?:https?:\/\/)?(?:[a-z]+\.)?instagram\.com\/([^/?#]+)/i
+const INSTAGRAM_RESERVED_PATHS = new Set(['p', 'reel', 'reels', 'stories', 'explore', 'tv'])
+
+export function whatsappDigits(value: string | null | undefined): string | null {
+  const phone = value?.trim() ? parsePhoneNumberFromString(value.trim()) : undefined
+  return phone?.isValid() ? phone.number.slice(1) : null
+}
+
 export function whatsappHref(number: string | null | undefined, message?: string | null): string | null {
-  const digits = number?.replace(/\D/g, '')
+  const digits = whatsappDigits(number)
   if (!digits) return null
   const text = message?.trim() ? `?text=${encodeURIComponent(message.trim())}` : ''
   return `https://wa.me/${digits}${text}`
 }
 
 export function instagramHandle(value: string | null | undefined): string | null {
-  const handle = value
-    ?.trim()
-    .replace(/^https?:\/\/(www\.)?instagram\.com\//i, '')
-    .replace(/^@/, '')
-    .split(/[/?#]/)[0]
-  return handle || null
+  const cleaned = value?.trim()
+  if (!cleaned) return null
+  const fromUrl = cleaned.match(INSTAGRAM_PROFILE_URL)?.[1]
+  const handle = (fromUrl ?? cleaned).replace(/^@/, '')
+  if (!INSTAGRAM_HANDLE.test(handle) || INSTAGRAM_RESERVED_PATHS.has(handle.toLowerCase())) return null
+  return handle
 }
 
 export function instagramHref(value: string | null | undefined): string | null {

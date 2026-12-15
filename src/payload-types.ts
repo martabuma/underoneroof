@@ -814,7 +814,7 @@ export interface SiteSetting {
    */
   whatsappNumber?: string | null;
   /**
-   * Without the @, for example under1roof.coliving.
+   * The account name or the profile link, for example under1roof.coliving.
    */
   instagramHandle?: string | null;
   /**

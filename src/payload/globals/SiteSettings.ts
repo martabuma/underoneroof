@@ -1,3 +1,5 @@
+import { instagramHandle, whatsappDigits } from '@/lib/content/contact'
+
 import { imageField } from '../fields/image'
 import { landingGlobal } from './landingGlobal'
 
@@ -15,12 +17,18 @@ export const SiteSettings = landingGlobal({
           type: 'text',
           admin: { description: 'International format with country code, for example +84 912 345 678.' },
           validate: (value: string | null | undefined) =>
-            !value || /^\+[1-9][\d\s-]{6,18}\d$/.test(value) || 'Start with + and the country code, without the leading 0, for example +84 912 345 678.',
+            !value ||
+            whatsappDigits(value) !== null ||
+            'Not a valid number. Use + and the country code, for example +84 912 345 678.',
         },
         {
           name: 'instagramHandle',
           type: 'text',
-          admin: { description: 'Without the @, for example under1roof.coliving.' },
+          admin: { description: 'The account name or the profile link, for example under1roof.coliving.' },
+          validate: (value: string | null | undefined) =>
+            !value ||
+            instagramHandle(value) !== null ||
+            'Not an Instagram account. Paste the account name or the profile link.',
         },
       ],
     },
