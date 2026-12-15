@@ -69,7 +69,7 @@ export function SiteMenu({ joinHref, joinLabel, facts, contact, hostPhoto, scrol
           </div>
           <div className="container-page flex flex-1 flex-col gap-8 pt-2 short:gap-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] wide:grid wide:grid-cols-12 wide:content-center wide:gap-x-6 wide:gap-y-0">
             <nav aria-label="Sections" className="flex flex-1 flex-col wide:col-span-7 wide:flex-none">
-              <ul className="grid max-h-[32.5rem] flex-1 grid-cols-2 grid-rows-[1.25fr_1fr_1fr] gap-3 wide:h-[min(35rem,calc(100dvh-9rem))] wide:max-h-none wide:flex-none">
+              <ul className="grid max-h-[32.5rem] flex-1 grid-cols-2 grid-rows-[1.25fr_1fr_1fr] gap-3 wide:max-h-none wide:min-h-[min(35rem,calc(100dvh-9rem))] wide:flex-none">
                 {NAV_LINKS.map((link, index) => (
                   <motion.li
                     key={link.href}

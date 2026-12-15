@@ -5,7 +5,7 @@ import { Fragment } from 'react'
 
 import { stripEmphasis } from '@/lib/content/emphasis'
 import { splitWords } from '@/lib/content/words'
-import { RISE_EASE } from '@/lib/motion'
+import { REDUCED_MOTION_STILL, RISE_EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 import { useRiseWords } from './useRiseWords'
@@ -27,7 +27,7 @@ export function RiseWords({ text, className, delay = 0, stagger = 0.06, duration
         <Fragment key={`${word}-${index}`}>
           <span className="inline-block overflow-hidden pb-[0.1em] align-bottom">
             <motion.span
-              className="inline-block"
+              className={cn('inline-block', REDUCED_MOTION_STILL)}
               initial={{ y: '110%' }}
               animate={shown ? { y: '0%' } : { y: '110%' }}
               transition={{ duration, delay: delay + index * stagger, ease: RISE_EASE }}

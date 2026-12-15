@@ -4,7 +4,7 @@ import { motion } from 'motion/react'
 
 import { WEEK_DAYS, type WeekPlacement, type WeekTone } from '@/lib/content/week'
 import { colorBlockVariants } from '@/components/ui/colorBlock'
-import { BLOCK_STAGGER, POP_SPRING } from '@/lib/motion'
+import { BLOCK_STAGGER, POP_SPRING, REDUCED_MOTION_STILL } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 
@@ -45,6 +45,7 @@ export function WeekCalendar({ events, rows }: WeekCalendarProps) {
             className={cn(
               colorBlockVariants({ tone: event.tone }),
               'flex flex-col gap-1.5 p-6 transition-transform duration-200 ease-rise hover:-translate-y-1',
+              REDUCED_MOTION_STILL,
             )}
           >
             <h3 className="font-display text-h3 font-semibold text-balance">{event.title}</h3>

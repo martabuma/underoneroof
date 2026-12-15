@@ -8,4 +8,6 @@ export const MENU_BLOCKS_DELAY = 0.14
 
 export const MENU_FOOTER_DELAY = 0.38
 
+export const REDUCED_MOTION_STILL = 'motion-reduce:transform-none! motion-reduce:opacity-100! motion-reduce:filter-none!'
+
 export const SCROLL_SPRING = { stiffness: 120, damping: 30 } as const
