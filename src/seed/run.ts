@@ -2,6 +2,8 @@ import config from '@payload-config'
 import path from 'path'
 import { getPayload, type Payload } from 'payload'
 
+import { isLocalDatabase } from '@/lib/db/isLocalDatabase'
+
 import { landingGlobals, SEED_FAQS } from './content'
 import { SEED_MEDIA, SEED_ROOMS, type SeedMediaEntry, type SeedMediaKey } from './media'
 
@@ -56,6 +58,9 @@ async function clearLists(payload: Payload) {
 async function seed() {
   const assetsDir = process.env.SEED_ASSETS_DIR
   if (!assetsDir) throw new Error('Set SEED_ASSETS_DIR to the folder with the seed photos and video.')
+  if (!isLocalDatabase(process.env.DATABASE_URL) && !process.env.BLOB_READ_WRITE_TOKEN) {
+    throw new Error('Set BLOB_READ_WRITE_TOKEN to seed a remote database, or the media files never reach Blob.')
+  }
 
   const payload = await getPayload({ config })
   const existing = await payload.count({ collection: 'rooms' })

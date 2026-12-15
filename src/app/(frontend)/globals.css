@@ -346,6 +346,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--header-height, 0px);
   }
 
   [tabindex='-1']:focus {

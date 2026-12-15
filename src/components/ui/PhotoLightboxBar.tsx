@@ -23,7 +23,7 @@ export function PhotoLightboxBar({ total, captions }: PhotoLightboxBarProps) {
           </span>
         ) : null}
         {caption ? (
-          <span className="truncate font-display-soft text-xl text-sea">{caption}</span>
+          <span className="font-display-soft text-xl text-balance text-sea">{caption}</span>
         ) : null}
       </p>
       <DialogClose asChild>

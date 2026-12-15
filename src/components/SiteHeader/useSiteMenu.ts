@@ -35,10 +35,8 @@ export function useSiteMenu() {
       if (!href) return
       event.preventDefault()
       pendingHref.current = null
-      const target = document.querySelector<HTMLElement>(href)
+      const target = document.getElementById(decodeURIComponent(href.slice(1)))
       if (!target) return
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
-      target.focus({ preventScroll: true })
       scrollToSection(target, reduceMotion === true)
     },
     [reduceMotion],

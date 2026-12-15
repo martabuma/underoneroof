@@ -10,6 +10,7 @@ import { Faqs } from './payload/collections/Faqs'
 import { Media } from './payload/collections/Media'
 import { Rooms } from './payload/collections/Rooms'
 import { Users } from './payload/collections/Users'
+import { isLocalDatabase } from './lib/db/isLocalDatabase'
 import { About } from './payload/globals/About'
 import { Area } from './payload/globals/Area'
 import { Closing } from './payload/globals/Closing'
@@ -42,6 +43,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    push: isLocalDatabase(process.env.DATABASE_URL),
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },

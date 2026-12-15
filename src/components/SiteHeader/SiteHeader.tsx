@@ -19,10 +19,11 @@ type SiteHeaderProps = {
 }
 
 export function SiteHeader({ joinHref, joinLabel, facts, contact, hostPhoto }: SiteHeaderProps) {
-  const { scrolled, hidden } = useSiteHeader()
+  const { scrolled, hidden, headerRef } = useSiteHeader()
   const external = joinHref.startsWith('http')
   return (
     <header
+      ref={headerRef}
       className={cn(
         'fixed inset-x-0 top-0 z-50 text-on-field transition-[transform,background-color,padding] duration-300 ease-rise',
         scrolled ? 'bg-field py-3' : 'bg-transparent py-5',

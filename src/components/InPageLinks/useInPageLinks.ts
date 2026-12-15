@@ -15,8 +15,6 @@ export function useInPageLinks() {
       const target = id ? document.getElementById(id) : null
       if (!target) return
       event.preventDefault()
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
-      target.focus({ preventScroll: true })
       scrollToSection(target, reduceMotion === true)
     }
     document.addEventListener('click', onClick)

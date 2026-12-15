@@ -10,14 +10,22 @@ import {
   type MouseEvent,
 } from 'react'
 
-import { isPhotoOrControl } from '@/lib/ui/photoViewer'
+import { isPhotoOrControl, isViewerEntry, withViewerEntry } from '@/lib/ui/photoViewer'
 
 export const PhotoViewerContext = createContext<((index: number) => void) | null>(null)
+
+let staleEntryChecked = false
 
 export function usePhotoViewer() {
   const [index, setIndex] = useState<number | null>(null)
   const ownsHistoryEntry = useRef(false)
   const scrollY = useRef(0)
+
+  useEffect(() => {
+    if (staleEntryChecked) return
+    staleEntryChecked = true
+    if (isViewerEntry(window.history.state)) window.history.back()
+  }, [])
 
   useEffect(() => {
     const onPopState = () => {
@@ -33,7 +41,7 @@ export function usePhotoViewer() {
 
   const open = useCallback((next: number) => {
     scrollY.current = window.scrollY
-    window.history.pushState(window.history.state, '')
+    window.history.pushState(withViewerEntry(window.history.state), '')
     ownsHistoryEntry.current = true
     setIndex(next)
   }, [])
