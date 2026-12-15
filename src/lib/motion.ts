@@ -1,0 +1,11 @@
+export const RISE_EASE = [0.16, 1, 0.3, 1] as const
+
+export const POP_SPRING = { type: 'spring', stiffness: 260, damping: 20 } as const
+
+export const BLOCK_STAGGER = 0.06
+
+export const MENU_BLOCKS_DELAY = 0.14
+
+export const MENU_FOOTER_DELAY = 0.38
+
+export const SCROLL_SPRING = { stiffness: 120, damping: 30 } as const

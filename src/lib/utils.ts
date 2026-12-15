@@ -1,0 +1,36 @@
+import { clsx, type ClassValue } from 'clsx'
+import { extendTailwindMerge } from 'tailwind-merge'
+
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      text: [
+        'eyebrow',
+        'display-xl',
+        'display-lg',
+        'display-md',
+        'display-sm',
+        'lead',
+        'hero',
+        'display-l',
+        'title',
+        'item',
+        'fact',
+        'day',
+        'h3',
+        'lead-serif',
+        'body',
+        'caption',
+      ],
+      radius: ['card', 'photo', 'arch', 'frame', 'window', 'block'],
+      shadow: ['soft', 'lift'],
+      spacing: ['gutter', 'section'],
+      ease: ['soft', 'drift', 'rise', 'wash'],
+      animate: ['accordion-down', 'accordion-up', 'menu-in', 'menu-out', 'menu-fade-in', 'menu-fade-out'],
+    },
+  },
+})
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}

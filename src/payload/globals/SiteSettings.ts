@@ -1,0 +1,64 @@
+import { imageField } from '../fields/image'
+import { landingGlobal } from './landingGlobal'
+
+export const SiteSettings = landingGlobal({
+  slug: 'site-settings',
+  label: 'Contact & dates',
+  group: 'Settings',
+  description: 'Contact links, dates and places of the pop-up. Used across the whole site.',
+  fields: [
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'whatsappNumber',
+          type: 'text',
+          admin: { description: 'International format with country code, for example +84 912 345 678.' },
+          validate: (value: string | null | undefined) =>
+            !value || /^\+?[\d\s()-]{8,20}$/.test(value) || 'Use digits with the country code, for example +84 912 345 678.',
+        },
+        {
+          name: 'instagramHandle',
+          type: 'text',
+          admin: { description: 'Without the @, for example under1roof.coliving.' },
+        },
+      ],
+    },
+    {
+      name: 'whatsappMessage',
+      type: 'text',
+      defaultValue: 'Hi Marta! I would love to join Under One Roof.',
+      admin: { description: 'Message already written when someone taps a WhatsApp button.' },
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'startDate', type: 'date', admin: { date: { pickerAppearance: 'dayOnly' } } },
+        { name: 'endDate', type: 'date', admin: { date: { pickerAppearance: 'dayOnly' } } },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'places', type: 'number', min: 1, defaultValue: 7, admin: { description: 'Total places in the house.' } },
+        {
+          name: 'currency',
+          type: 'select',
+          required: true,
+          defaultValue: 'USD',
+          options: ['USD', 'EUR', 'VND'],
+        },
+      ],
+    },
+    {
+      name: 'seo',
+      type: 'group',
+      label: 'Google & link previews',
+      fields: [
+        { name: 'title', type: 'text' },
+        { name: 'description', type: 'textarea' },
+        imageField({ name: 'image', description: 'Shown when the link is shared on WhatsApp or Instagram.' }),
+      ],
+    },
+  ],
+})

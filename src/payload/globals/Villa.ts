@@ -1,0 +1,33 @@
+import { imageField } from '../fields/image'
+import { sectionHeading } from '../fields/sectionHeading'
+import { landingGlobal } from './landingGlobal'
+
+export const Villa = landingGlobal({
+  slug: 'villa',
+  label: '4. The villa',
+  description: 'The house and how to join. Rooms and prices are edited in Rooms.',
+  fields: [
+    sectionHeading(),
+    {
+      name: 'spaces',
+      type: 'array',
+      admin: { description: 'Shared spaces: pool, kitchen, rooftop...' },
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        imageField({ name: 'photo', required: true }),
+      ],
+    },
+    { name: 'roomsTitle', type: 'text', defaultValue: 'Pick your room' },
+    { name: 'priceNote', type: 'text', admin: { description: 'Shown under every price, for example "per month, bills included".' } },
+    { name: 'joinTitle', type: 'text', defaultValue: 'How to join' },
+    {
+      name: 'joinSteps',
+      type: 'array',
+      maxRows: 4,
+      fields: [
+        { name: 'title', type: 'text', required: true },
+        { name: 'text', type: 'text' },
+      ],
+    },
+  ],
+})

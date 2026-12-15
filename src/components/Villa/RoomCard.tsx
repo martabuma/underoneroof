@@ -1,0 +1,85 @@
+import { Bath, BedDouble, Maximize2, UsersRound } from 'lucide-react'
+
+import { WhatsappIcon } from '@/components/ui/BrandIcons'
+import { Button } from '@/components/ui/button'
+import { formatPrice } from '@/lib/content/format'
+import { asMediaList } from '@/lib/content/media'
+import { cn } from '@/lib/utils'
+import type { Room } from '@/payload-types'
+
+import { RoomGallery } from './RoomGallery'
+
+type RoomCardProps = {
+  room: Room
+  currency: string
+  priceNote?: string | null
+  reserveHref: string | null
+}
+
+export function RoomCard({ room, currency, priceNote, reserveHref }: RoomCardProps) {
+  const photos = asMediaList(room.photos)
+  const reserved = room.status === 'reserved'
+  const details = [
+    room.bed ? { icon: BedDouble, label: room.bed } : null,
+    room.bathroom ? { icon: Bath, label: room.bathroom } : null,
+    room.guests ? { icon: UsersRound, label: room.guests === 1 ? '1 guest' : `${room.guests} guests` } : null,
+    room.sizeSqm ? { icon: Maximize2, label: `${room.sizeSqm} m²` } : null,
+  ].filter((detail) => detail !== null)
+  return (
+    <article className="flex h-full flex-col overflow-hidden rounded-card bg-white/70 shadow-soft ring-1 ring-sea/5">
+      <div className="relative">
+        {photos.length > 0 ? <RoomGallery photos={photos} roomName={room.name} /> : <div className="aspect-[4/3] bg-sand-deep" />}
+        <span
+          className={cn(
+            'absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase backdrop-blur-md',
+            reserved ? 'bg-sea/80 text-sand' : 'bg-sand/90 text-sea',
+          )}
+        >
+          {reserved ? 'Reserved' : 'Available'}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
+        <div className="flex flex-col gap-1.5">
+          <h3 className="font-display-soft text-display-sm text-sea">{room.name}</h3>
+          {room.tagline ? <p className="text-[0.9375rem] text-ink-muted">{room.tagline}</p> : null}
+        </div>
+        {details.length > 0 ? (
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
+            {details.map((detail) => (
+              <li key={detail.label} className="flex items-center gap-2">
+                <detail.icon className="size-4 text-gold" strokeWidth={1.6} />
+                {detail.label}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-4 border-t border-sea/10 pt-5">
+          <div className="flex flex-col">
+            {typeof room.price === 'number' ? (
+              <>
+                <span className="font-display-soft text-[1.75rem] leading-none text-sea">
+                  {formatPrice(room.price, currency)}
+                </span>
+                <span className="mt-1.5 text-xs text-ink-faint">{priceNote || 'per month'}</span>
+              </>
+            ) : (
+              <span className="font-display-soft text-xl text-sea">Ask for the price</span>
+            )}
+          </div>
+          {reserved ? (
+            <Button size="sm" variant="outline" disabled>
+              Reserved
+            </Button>
+          ) : reserveHref ? (
+            <Button asChild size="sm">
+              <a href={reserveHref} target="_blank" rel="noopener noreferrer">
+                <WhatsappIcon className="size-4" />
+                Reserve
+              </a>
+            </Button>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  )
+}
