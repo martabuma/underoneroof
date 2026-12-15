@@ -5,6 +5,7 @@ import { ColorWash } from '@/components/ColorWash/ColorWash'
 import { CommunityManager } from '@/components/CommunityManager/CommunityManager'
 import { Faq } from '@/components/Faq/Faq'
 import { Hero } from '@/components/Hero/Hero'
+import { InPageLinks } from '@/components/InPageLinks/InPageLinks'
 import { Included } from '@/components/Included/Included'
 import { SiteFooter } from '@/components/SiteFooter/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader/SiteHeader'
@@ -23,6 +24,7 @@ export default async function HomePage() {
   return (
     <>
       <ColorWash />
+      <InPageLinks />
       <SiteHeader
         joinHref={contact.whatsapp ?? '#villa'}
         joinLabel={landing.hero.primaryCta || 'Save your spot'}

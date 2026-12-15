@@ -4,6 +4,7 @@ import { useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 
 import { DESKTOP_QUERY } from '@/lib/ui/breakpoints'
+import { scrollToSection } from '@/lib/ui/scrollToSection'
 
 export function useSiteMenu() {
   const [open, setOpen] = useState(false)
@@ -38,8 +39,7 @@ export function useSiteMenu() {
       if (!target) return
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
       target.focus({ preventScroll: true })
-      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
-      window.history.replaceState(null, '', href)
+      scrollToSection(target, reduceMotion === true)
     },
     [reduceMotion],
   )
