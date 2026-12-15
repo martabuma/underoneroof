@@ -6,7 +6,7 @@ Landing page for Under One Roof, a one-month coliving pop-up in Da Nang, with a 
 
 - Next.js App Router with Payload CMS in the same app: `src/app/(frontend)` is the site, `src/app/(payload)` is the admin at `/admin` and the API.
 - Postgres: local Docker in development, Neon in production.
-- Media: local `/media` folder in development, Cloudflare R2 in production.
+- Media: local `/media` folder in development, Vercel Blob in production (`BLOB_READ_WRITE_TOKEN`, injected when the Blob store is connected to the Vercel project).
 - Hosting: Vercel.
 
 ## Local setup

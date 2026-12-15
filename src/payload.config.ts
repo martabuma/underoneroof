@@ -1,12 +1,11 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import { s3Storage } from '@payloadcms/storage-s3'
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
-import { r2Config } from './lib/storage/r2Config'
 import { Faqs } from './payload/collections/Faqs'
 import { Media } from './payload/collections/Media'
 import { Rooms } from './payload/collections/Rooms'
@@ -25,7 +24,7 @@ import { WhyDaNang } from './payload/globals/WhyDaNang'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const r2 = r2Config(process.env)
+const blobToken = process.env.BLOB_READ_WRITE_TOKEN
 
 export default buildConfig({
   admin: {
@@ -49,25 +48,13 @@ export default buildConfig({
   }),
   sharp,
   plugins: [
-    s3Storage({
-      enabled: Boolean(r2),
+    vercelBlobStorage({
+      enabled: Boolean(blobToken),
+      alwaysInsertFields: true,
       clientUploads: true,
-      bucket: r2?.bucket ?? '',
+      token: blobToken,
       collections: {
-        media: {
-          disablePayloadAccessControl: true,
-          generateFileURL: ({ filename, prefix }) =>
-            [r2?.publicUrl, prefix, filename].filter(Boolean).join('/'),
-        },
-      },
-      config: {
-        endpoint: r2?.endpoint,
-        region: 'auto',
-        forcePathStyle: true,
-        credentials: {
-          accessKeyId: r2?.accessKeyId ?? '',
-          secretAccessKey: r2?.secretAccessKey ?? '',
-        },
+        media: { disablePayloadAccessControl: true },
       },
     }),
   ],

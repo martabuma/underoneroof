@@ -6,6 +6,7 @@
   "scripts": {
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev -p 3240",
+    "vercel-build": "sh scripts/vercelBuild.sh",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start -p 3240",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "typecheck": "tsc --noEmit",
@@ -21,7 +22,7 @@
     "@payloadcms/db-postgres": "3.96.0",
     "@payloadcms/next": "3.96.0",
     "@payloadcms/richtext-lexical": "3.96.0",
-    "@payloadcms/storage-s3": "3.96.0",
+    "@payloadcms/storage-vercel-blob": "3.96.0",
     "@payloadcms/ui": "3.96.0",
     "@tailwindcss/postcss": "4.3.5",
     "class-variance-authority": "^0.7.1",

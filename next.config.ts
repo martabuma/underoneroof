@@ -5,15 +5,11 @@ import { fileURLToPath } from 'url'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
-const r2PublicUrl = process.env.R2_PUBLIC_URL ? new URL(process.env.R2_PUBLIC_URL) : null
-
 const nextConfig: NextConfig = {
   images: {
     formats: ['image/webp'],
     localPatterns: [{ pathname: '/api/media/file/**' }],
-    remotePatterns: r2PublicUrl
-      ? [{ protocol: r2PublicUrl.protocol.replace(':', '') as 'https' | 'http', hostname: r2PublicUrl.hostname }]
-      : [],
+    remotePatterns: [{ protocol: 'https', hostname: '*.public.blob.vercel-storage.com' }],
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
