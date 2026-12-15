@@ -1,11 +1,11 @@
 export const WEEK_DAYS = [
-  { value: 'mon', label: 'Monday', short: 'Mon' },
-  { value: 'tue', label: 'Tuesday', short: 'Tue' },
-  { value: 'wed', label: 'Wednesday', short: 'Wed' },
-  { value: 'thu', label: 'Thursday', short: 'Thu' },
-  { value: 'fri', label: 'Friday', short: 'Fri' },
-  { value: 'sat', label: 'Saturday', short: 'Sat' },
-  { value: 'sun', label: 'Sunday', short: 'Sun' },
+  { value: 'mon', label: 'Monday' },
+  { value: 'tue', label: 'Tuesday' },
+  { value: 'wed', label: 'Wednesday' },
+  { value: 'thu', label: 'Thursday' },
+  { value: 'fri', label: 'Friday' },
+  { value: 'sat', label: 'Saturday' },
+  { value: 'sun', label: 'Sunday' },
 ] as const
 
 export type WeekDay = (typeof WEEK_DAYS)[number]['value']

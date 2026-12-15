@@ -67,9 +67,9 @@ export function SiteMenu({ joinHref, joinLabel, facts, contact, hostPhoto, scrol
               </Button>
             </SheetClose>
           </div>
-          <div className="container-page flex flex-1 flex-col gap-8 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] wide:grid wide:grid-cols-12 wide:content-center wide:gap-x-6 wide:gap-y-0">
+          <div className="container-page flex flex-1 flex-col gap-8 pt-2 short:gap-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] wide:grid wide:grid-cols-12 wide:content-center wide:gap-x-6 wide:gap-y-0">
             <nav aria-label="Sections" className="flex flex-1 flex-col wide:col-span-7 wide:flex-none">
-              <ul className="grid max-h-[32.5rem] flex-1 grid-cols-2 grid-rows-[minmax(5.5rem,1.25fr)_minmax(5.5rem,1fr)_minmax(5.5rem,1fr)] gap-3 short:grid-rows-[minmax(4.5rem,1.25fr)_minmax(4.5rem,1fr)_minmax(4.5rem,1fr)] wide:h-[min(35rem,calc(100dvh-9rem))] wide:max-h-none wide:flex-none">
+              <ul className="grid max-h-[32.5rem] flex-1 grid-cols-2 grid-rows-[1.25fr_1fr_1fr] gap-3 wide:h-[min(35rem,calc(100dvh-9rem))] wide:max-h-none wide:flex-none">
                 {NAV_LINKS.map((link, index) => (
                   <motion.li
                     key={link.href}
@@ -83,14 +83,14 @@ export function SiteMenu({ joinHref, joinLabel, facts, contact, hostPhoto, scrol
                       onClick={goTo}
                       className={cn(
                         colorBlockVariants({ tone: link.tone }),
-                        'relative flex h-full items-end p-4 font-display font-bold whitespace-nowrap transition-transform duration-200 ease-rise hover:-translate-y-1 active:scale-[0.97] min-[360px]:p-5',
+                        'flex h-full min-h-22 flex-col justify-end gap-2 p-4 font-display font-bold whitespace-nowrap transition-transform duration-200 ease-rise hover:-translate-y-1 active:scale-[0.97] short:min-h-18 short:gap-1 short:p-3.5',
                         index === 0 ? 'text-item' : 'text-h3',
                       )}
                     >
-                      {link.label}
                       {link.showsHost && hostPhoto ? (
-                        <RoundPhoto media={hostPhoto} className="absolute top-4 right-4 size-9 min-[360px]:size-10" />
+                        <RoundPhoto media={hostPhoto} className="mb-auto size-9 self-end" />
                       ) : null}
+                      {link.label}
                     </a>
                   </motion.li>
                 ))}

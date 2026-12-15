@@ -1,7 +1,8 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
+import { cache } from 'react'
 
-export async function getLanding() {
+async function loadLanding() {
   const payload = await getPayload({ config })
   const global = <T extends Parameters<typeof payload.findGlobal>[0]['slug']>(slug: T) =>
     payload.findGlobal({ slug, depth: 1 })
@@ -39,3 +40,5 @@ export async function getLanding() {
 }
 
 export type Landing = Awaited<ReturnType<typeof getLanding>>
+
+export const getLanding = cache(loadLanding)

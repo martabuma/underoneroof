@@ -19,7 +19,7 @@ type RiseWordsProps = {
 }
 
 export function RiseWords({ text, className, delay = 0, stagger = 0.06, duration = 0.7 }: RiseWordsProps) {
-  const { ref, shown, reduceMotion } = useRiseWords()
+  const { ref, shown } = useRiseWords()
   const words = splitWords(stripEmphasis(text))
   return (
     <span ref={ref} className={cn('block', className)}>
@@ -28,7 +28,7 @@ export function RiseWords({ text, className, delay = 0, stagger = 0.06, duration
           <span className="inline-block overflow-hidden pb-[0.1em] align-bottom">
             <motion.span
               className="inline-block"
-              initial={reduceMotion ? false : { y: '110%' }}
+              initial={{ y: '110%' }}
               animate={shown ? { y: '0%' } : { y: '110%' }}
               transition={{ duration, delay: delay + index * stagger, ease: RISE_EASE }}
             >

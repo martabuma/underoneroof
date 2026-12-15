@@ -1,8 +1,8 @@
 import { WhatsappIcon } from '@/components/ui/BrandIcons'
 import { Button } from '@/components/ui/button'
 import { RoundPhoto } from '@/components/ui/RoundPhoto'
-import { Reveal } from '@/components/ui/Reveal'
-import { RiseWords } from '@/components/ui/RiseWords'
+import { RevealOnLoad } from '@/components/ui/RevealOnLoad'
+import { RiseWordsOnLoad } from '@/components/ui/RiseWordsOnLoad'
 import type { ContactLinks } from '@/lib/content/contact'
 import { asMedia } from '@/lib/content/media'
 import { splitWords } from '@/lib/content/words'
@@ -24,13 +24,13 @@ export function Hero({ hero, host, contact, facts }: HeroProps) {
     <section id="top" data-field="arena" className="text-on-field">
       <div className="container-page pt-28 sm:pt-36">
         <h1 className="font-display text-hero font-extrabold">
-          <RiseWords text={hero.title} className="text-field-accent" stagger={WORD_STAGGER} />
+          <RiseWordsOnLoad text={hero.title} className="text-field-accent" stagger={WORD_STAGGER} />
           {hero.titleSecondLine ? (
-            <RiseWords text={hero.titleSecondLine} delay={secondLineDelay} stagger={WORD_STAGGER} />
+            <RiseWordsOnLoad text={hero.titleSecondLine} delay={secondLineDelay} stagger={WORD_STAGGER} />
           ) : null}
         </h1>
         <div className="mt-10 grid gap-10 pb-14 md:grid-cols-12 md:gap-6 md:pb-20">
-          <Reveal delay={0.5} className="flex flex-col gap-8 md:col-span-6">
+          <RevealOnLoad delay={0.5} className="flex flex-col gap-8 md:col-span-6">
             {hero.subtitle ? (
               <p className="max-w-[40ch] font-display text-lead-serif text-pretty">{hero.subtitle}</p>
             ) : null}
@@ -54,14 +54,14 @@ export function Hero({ hero, host, contact, facts }: HeroProps) {
                 Hosted by {host.name}
               </div>
             ) : null}
-          </Reveal>
-          <Reveal delay={0.7} className="flex flex-col gap-2 self-end md:col-span-5 md:col-start-8 md:items-end">
+          </RevealOnLoad>
+          <RevealOnLoad delay={0.7} className="flex flex-col gap-2 self-end md:col-span-5 md:col-start-8 md:items-end">
             {facts.map((fact) => (
               <p key={fact} className="font-display text-fact font-bold">
                 {fact}
               </p>
             ))}
-          </Reveal>
+          </RevealOnLoad>
         </div>
       </div>
       <HeroStage video={asMedia(hero.video)} poster={poster} />

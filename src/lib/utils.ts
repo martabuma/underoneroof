@@ -26,7 +26,7 @@ const twMerge = extendTailwindMerge({
       shadow: ['soft', 'lift'],
       spacing: ['gutter', 'section'],
       ease: ['soft', 'drift', 'rise', 'wash'],
-      animate: ['accordion-down', 'accordion-up', 'menu-in', 'menu-out', 'menu-fade-in', 'menu-fade-out'],
+      animate: ['accordion-down', 'accordion-up', 'rise', 'reveal', 'menu-in', 'menu-out', 'menu-fade-in', 'menu-fade-out'],
     },
   },
 })

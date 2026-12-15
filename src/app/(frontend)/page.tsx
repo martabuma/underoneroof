@@ -13,7 +13,7 @@ import { Week } from '@/components/Week/Week'
 import { WhyDaNang } from '@/components/WhyDaNang/WhyDaNang'
 import { contactLinks } from '@/lib/content/contact'
 import { popUpFacts } from '@/lib/content/facts'
-import { getLanding } from '@/lib/content/getLanding'
+import { getLanding } from '@/lib/data/landing'
 import { asMedia } from '@/lib/content/media'
 
 export default async function HomePage() {

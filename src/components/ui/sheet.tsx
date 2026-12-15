@@ -55,7 +55,7 @@ function SheetContent({
 }) {
   return (
     <SheetPortal>
-      {side !== "full" && <SheetOverlay />}
+      <SheetOverlay className={side === "full" ? "bg-transparent" : undefined} />
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(

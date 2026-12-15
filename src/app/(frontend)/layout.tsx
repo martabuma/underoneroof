@@ -2,8 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import { Figtree, Literata } from 'next/font/google'
 import type { ReactNode } from 'react'
 
+import { MotionProvider } from '@/components/ui/MotionProvider'
 import { siteMetadata } from '@/lib/content/metadata'
-import { getLanding } from '@/lib/content/getLanding'
+import { getLanding } from '@/lib/data/landing'
 
 import './globals.css'
 
@@ -33,7 +34,9 @@ export const viewport: Viewport = {
 export default function FrontendLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${literata.variable} ${figtree.variable}`}>
-      <body>{children}</body>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   )
 }

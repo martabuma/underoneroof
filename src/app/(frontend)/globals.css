@@ -7,7 +7,7 @@
     @slot;
   }
 }
-@custom-variant short (@media (height < 37.5rem));
+@custom-variant short (@media (height < 42rem));
 
 @theme {
   --color-sand: #faf5eb;
@@ -116,6 +116,8 @@
   --color-logo-tag: var(--logo-tag);
   --animate-accordion-down: accordion-down 0.45s var(--ease-soft);
   --animate-accordion-up: accordion-up 0.35s var(--ease-soft);
+  --animate-rise: rise 0.7s var(--ease-rise) both;
+  --animate-reveal: reveal 1.1s var(--ease-soft) both;
   --animate-menu-in: menu-in 450ms var(--ease-rise) both;
   --animate-menu-out: menu-out 300ms var(--ease-rise) 100ms both;
   --animate-menu-fade-in: menu-fade-in 200ms linear both;
@@ -258,6 +260,28 @@
     --on-cta 700ms var(--ease-wash);
 }
 
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
 @keyframes menu-in {
   from {
     clip-path: inset(0 0 100% 0);
@@ -374,5 +398,8 @@
       calc(max(0px, 100svh - (100vw - 2 * var(--window-margin)) * var(--window-ratio)) * (1 - var(--p)))
       calc(var(--window-margin) * (1 - var(--p))) round calc(var(--radius-window) * (1 - var(--p)))
   );
+  @media (prefers-reduced-motion: reduce) {
+    clip-path: none;
+  }
 }
 

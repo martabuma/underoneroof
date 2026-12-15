@@ -9,24 +9,23 @@ import { useHeroVideo } from './useHeroVideo'
 type HeroVideoProps = { video: Media | null; poster: Media }
 
 export function HeroVideo({ video, poster }: HeroVideoProps) {
-  const { showVideo, playing, onPlaying } = useHeroVideo()
+  const { videoRef, playing } = useHeroVideo()
   return (
     <>
       <MediaImage media={poster} sizes="100vw" priority />
-      {video?.url && showVideo ? (
+      {video?.url ? (
         <video
+          ref={videoRef}
           className={cn(
-            'absolute inset-0 size-full object-cover transition-opacity duration-700 ease-soft',
+            'absolute inset-0 size-full object-cover transition-opacity duration-700 ease-soft motion-reduce:hidden',
             playing ? 'opacity-100' : 'opacity-0',
           )}
           src={video.url}
-          autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           disablePictureInPicture
-          onPlaying={onPlaying}
           aria-hidden
         />
       ) : null}
