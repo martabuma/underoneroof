@@ -9,7 +9,7 @@ import { getLanding } from '@/lib/data/landing'
 import './globals.css'
 
 const literata = Literata({
-  subsets: ['latin', 'latin-ext', 'vietnamese'],
+  subsets: ['latin'],
   variable: '--font-literata',
   axes: ['opsz'],
   style: ['normal', 'italic'],
@@ -17,7 +17,7 @@ const literata = Literata({
 })
 
 const figtree = Figtree({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-figtree',
   display: 'swap',
 })
