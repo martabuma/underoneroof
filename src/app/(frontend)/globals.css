@@ -30,6 +30,9 @@
   --text-eyebrow: 0.75rem;
   --text-eyebrow--letter-spacing: 0.22em;
   --text-eyebrow--line-height: 1.2;
+  --text-credit: 0.6875rem;
+  --text-credit--letter-spacing: 0.28em;
+  --text-credit--line-height: 1.2;
   --text-display-xl: clamp(3.25rem, 9vw, 8.5rem);
   --text-display-xl--line-height: 0.92;
   --text-display-xl--letter-spacing: -0.035em;

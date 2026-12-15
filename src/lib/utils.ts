@@ -5,7 +5,7 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [
-        'eyebrow',
+        'eyebrow', 'credit',
         'display-xl',
         'display-lg',
         'display-md',
