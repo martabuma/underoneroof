@@ -237,7 +237,7 @@ export function landingGlobals(media: MediaIds): LandingSeed {
         title: 'Where you will *live*.',
         intro: 'The exact address is shared once you book.',
       },
-      mapQuery: 'Da Nang, Vietnam',
+      mapQuery: '16.022749,108.243279',
       places: [
         { name: 'My Khe Beach', note: 'Swims, surf and sunrise' },
         { name: 'Han Market', note: 'Local food and souvenirs' },

@@ -1,9 +1,6 @@
-import { ArrowUpRight, MapPin } from 'lucide-react'
-
-import { Button } from '@/components/ui/button'
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { mapEmbedUrl, mapLinkUrl } from '@/lib/content/map'
+import { mapEmbedUrl } from '@/lib/content/map'
 import type { Area as AreaContent } from '@/payload-types'
 
 type AreaProps = { area: AreaContent }
@@ -27,18 +24,22 @@ export function Area({ area }: AreaProps) {
                 >
                   <div className="flex flex-col gap-0.5">
                     <span className="text-lg font-medium text-sea">{place.name}</span>
-                    {place.note ? <span className="text-sm text-ink-muted">{place.note}</span> : null}
+                    {place.note ? (
+                      <span className="text-sm text-ink-muted">{place.note}</span>
+                    ) : null}
                   </div>
                   {place.distance ? (
-                    <span className="shrink-0 text-sm text-terracotta tabular-nums">{place.distance}</span>
+                    <span className="shrink-0 text-sm text-terracotta tabular-nums">
+                      {place.distance}
+                    </span>
                   ) : null}
                 </Reveal>
               ))}
             </ul>
           ) : null}
         </div>
-        <Reveal delay={0.15} className="flex flex-col gap-4 lg:col-span-7">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-photo bg-sand-deep shadow-soft sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[32rem]">
+        <Reveal delay={0.15} className="lg:col-span-7">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-photo bg-sand-deep shadow-soft sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[32rem]">
             <iframe
               title="Map of the area"
               src={mapEmbedUrl(area.mapQuery)}
@@ -47,13 +48,6 @@ export function Area({ area }: AreaProps) {
               className="absolute inset-0 size-full border-0 [filter:sepia(0.18)_saturate(0.85)]"
             />
           </div>
-          <Button asChild variant="link" className="self-start">
-            <a href={mapLinkUrl(area.mapQuery)} target="_blank" rel="noopener noreferrer">
-              <MapPin className="text-terracotta" />
-              Open in Google Maps
-              <ArrowUpRight className="opacity-60" />
-            </a>
-          </Button>
         </Reveal>
       </div>
     </section>
