@@ -1,6 +1,8 @@
 'use client'
 
 import { MediaImage } from '@/components/ui/MediaImage'
+import { PhotoViewer } from '@/components/ui/PhotoViewer'
+import { PhotoViewerTrigger } from '@/components/ui/PhotoViewerTrigger'
 import { cn } from '@/lib/utils'
 import type { Media } from '@/payload-types'
 
@@ -11,7 +13,8 @@ export type IncludedEntry = { id: string; title: string; text: string | null; ph
 type IncludedListProps = { items: IncludedEntry[] }
 
 export function IncludedList({ items }: IncludedListProps) {
-  const { activeIndex, hoveredIndex, setHoveredIndex, registerItem } = useIncluded(items.length)
+  const { activeIndex, activePhoto, hoveredIndex, setHoveredIndex, registerItem } =
+    useIncluded(items)
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
       <ul className="flex flex-col gap-3 lg:col-span-7" onMouseLeave={() => setHoveredIndex(null)}>
@@ -45,22 +48,25 @@ export function IncludedList({ items }: IncludedListProps) {
         })}
       </ul>
       <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
-        <div className="sticky top-[18vh] aspect-[4/5] overflow-hidden rounded-frame">
-          {items.map((item, index) =>
-            item.photo ? (
-              <div
-                key={item.id}
-                aria-hidden={index !== activeIndex}
-                className={cn(
-                  'absolute inset-0 transition-opacity duration-350 ease-rise',
-                  index === activeIndex ? 'opacity-100' : 'opacity-0',
-                )}
-              >
-                <MediaImage media={item.photo} sizes="(min-width: 1024px) 30vw, 0px" />
-              </div>
-            ) : null,
-          )}
-        </div>
+        <PhotoViewer photos={activePhoto ? [activePhoto] : []} label="What's included">
+          <div className="sticky top-[18vh] aspect-[4/5] overflow-hidden rounded-frame">
+            {items.map((item, index) =>
+              item.photo ? (
+                <div
+                  key={item.id}
+                  aria-hidden={index !== activeIndex}
+                  className={cn(
+                    'absolute inset-0 transition-opacity duration-350 ease-rise',
+                    index === activeIndex ? 'opacity-100' : 'opacity-0',
+                  )}
+                >
+                  <MediaImage media={item.photo} sizes="(min-width: 1024px) 30vw, 0px" />
+                </div>
+              ) : null,
+            )}
+            {activePhoto ? <PhotoViewerTrigger index={0} label="View photo full screen" /> : null}
+          </div>
+        </PhotoViewer>
       </div>
     </div>
   )

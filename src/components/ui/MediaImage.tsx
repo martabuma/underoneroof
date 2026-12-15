@@ -9,10 +9,24 @@ type MediaImageProps = {
   sizes: string
   className?: string
   priority?: boolean
+  intrinsic?: boolean
 }
 
-export function MediaImage({ media, sizes, className, priority = false }: MediaImageProps) {
+export function MediaImage({ media, sizes, className, priority = false, intrinsic = false }: MediaImageProps) {
   if (!media.url) return null
+  if (intrinsic && media.width && media.height) {
+    return (
+      <Image
+        src={media.url}
+        alt={media.alt}
+        width={media.width}
+        height={media.height}
+        sizes={sizes}
+        priority={priority}
+        className={cn('object-contain', className)}
+      />
+    )
+  }
   return (
     <Image
       src={media.url}

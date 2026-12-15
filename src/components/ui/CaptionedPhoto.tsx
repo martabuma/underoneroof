@@ -2,6 +2,7 @@ import { cn } from '@/lib/utils'
 import type { Media } from '@/payload-types'
 
 import { MediaImage } from './MediaImage'
+import { PhotoViewerTrigger } from './PhotoViewerTrigger'
 
 type CaptionedPhotoProps = {
   media: Media
@@ -9,13 +10,27 @@ type CaptionedPhotoProps = {
   time?: string | null
   caption?: string | null
   className?: string
+  viewerIndex?: number
 }
 
-export function CaptionedPhoto({ media, sizes, time, caption, className }: CaptionedPhotoProps) {
+export function CaptionedPhoto({
+  media,
+  sizes,
+  time,
+  caption,
+  className,
+  viewerIndex,
+}: CaptionedPhotoProps) {
   return (
     <figure className="flex flex-col gap-3">
       <div className={cn('relative overflow-hidden rounded-frame', className)}>
-        <MediaImage media={media} sizes={sizes} />
+        {viewerIndex === undefined ? (
+          <MediaImage media={media} sizes={sizes} />
+        ) : (
+          <PhotoViewerTrigger index={viewerIndex}>
+            <MediaImage media={media} sizes={sizes} />
+          </PhotoViewerTrigger>
+        )}
       </div>
       {time || caption ? (
         <figcaption className="text-caption">

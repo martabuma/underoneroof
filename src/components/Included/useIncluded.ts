@@ -2,7 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-export function useIncluded(count: number) {
+import type { Media } from '@/payload-types'
+
+export function useIncluded(items: { photo: Media | null }[]) {
+  const count = items.length
   const itemRefs = useRef<(HTMLLIElement | null)[]>([])
   const [scrolledIndex, setScrolledIndex] = useState(0)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
@@ -30,5 +33,6 @@ export function useIncluded(count: number) {
   )
 
   const activeIndex = hoveredIndex ?? scrolledIndex
-  return { activeIndex, hoveredIndex, setHoveredIndex, registerItem }
+  const activePhoto = items[activeIndex]?.photo ?? null
+  return { activeIndex, activePhoto, hoveredIndex, setHoveredIndex, registerItem }
 }

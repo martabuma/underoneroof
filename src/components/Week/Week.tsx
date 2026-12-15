@@ -1,4 +1,5 @@
 import { CaptionedPhoto } from '@/components/ui/CaptionedPhoto'
+import { PhotoViewer } from '@/components/ui/PhotoViewer'
 import { Reveal } from '@/components/ui/Reveal'
 import { RiseWords } from '@/components/ui/RiseWords'
 import { asMedia } from '@/lib/content/media'
@@ -47,18 +48,25 @@ export function Week({ week }: WeekProps) {
           </div>
         ) : null}
         {photos.length > 0 ? (
-          <Reveal className="mt-16 grid gap-6 sm:grid-cols-3 lg:mt-20">
-            {photos.map((photo) => (
-              <CaptionedPhoto
-                key={photo.id}
-                media={photo.media}
-                time={photo.time}
-                caption={photo.caption}
-                sizes="(min-width: 640px) 30vw, 90vw"
-                className="aspect-[4/5]"
-              />
-            ))}
-          </Reveal>
+          <PhotoViewer
+            photos={photos.map((photo) => photo.media)}
+            captions={photos.map((photo) => photo.caption)}
+            label="A week at Under One Roof"
+          >
+            <Reveal className="mt-16 grid gap-6 sm:grid-cols-3 lg:mt-20">
+              {photos.map((photo, index) => (
+                <CaptionedPhoto
+                  key={photo.id}
+                  media={photo.media}
+                  time={photo.time}
+                  caption={photo.caption}
+                  sizes="(min-width: 640px) 30vw, 90vw"
+                  className="aspect-[4/5]"
+                  viewerIndex={index}
+                />
+              ))}
+            </Reveal>
+          </PhotoViewer>
         ) : null}
       </div>
     </section>

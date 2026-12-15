@@ -9,23 +9,27 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel'
 import { MediaImage } from '@/components/ui/MediaImage'
+import { PhotoViewer } from '@/components/ui/PhotoViewer'
+import { PhotoViewerTrigger } from '@/components/ui/PhotoViewerTrigger'
 import type { Media } from '@/payload-types'
 
 type RoomGalleryProps = { photos: Media[]; roomName: string }
 
 export function RoomGallery({ photos, roomName }: RoomGalleryProps) {
   return (
+    <PhotoViewer photos={photos} label={`${roomName} photos`}>
     <Carousel opts={{ loop: photos.length > 1 }} className="group/gallery relative" aria-label={`${roomName} photos`}>
       <CarouselContent className="-ml-0">
         {photos.map((photo, index) => (
           <CarouselItem key={photo.id} className="pl-0">
             <div className="relative aspect-[4/3] overflow-hidden">
-              <MediaImage
-                media={photo}
-                sizes="(min-width: 1280px) 30vw, (min-width: 768px) 46vw, 92vw"
-                className="transition-transform duration-[1400ms] ease-soft group-hover/gallery:scale-[1.03]"
-                priority={false}
-              />
+              <PhotoViewerTrigger index={index}>
+                <MediaImage
+                  media={photo}
+                  sizes="(min-width: 1280px) 30vw, (min-width: 768px) 46vw, 92vw"
+                  className="transition-transform duration-[1400ms] ease-soft group-hover/gallery:scale-[1.03]"
+                />
+              </PhotoViewerTrigger>
               <span className="sr-only">
                 Photo {index + 1} of {photos.length}
               </span>
@@ -49,5 +53,6 @@ export function RoomGallery({ photos, roomName }: RoomGalleryProps) {
         </>
       ) : null}
     </Carousel>
+    </PhotoViewer>
   )
 }
