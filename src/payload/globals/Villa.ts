@@ -1,4 +1,7 @@
+import { EARLY_BIRD_LABEL } from '@/lib/content/pricing'
+
 import { imageField } from '../fields/image'
+import { wholeNumber } from '../fields/wholeNumber'
 import { sectionHeading } from '../fields/sectionHeading'
 import { landingGlobal } from './landingGlobal'
 
@@ -18,7 +21,33 @@ export const Villa = landingGlobal({
       ],
     },
     { name: 'roomsTitle', type: 'text', defaultValue: 'Pick your room' },
-    { name: 'priceNote', type: 'text', admin: { description: 'Shown under every price, for example "per month, bills included".' } },
+    {
+      name: 'priceNote',
+      type: 'text',
+      admin: { description: 'Shown under every price, for example "per month, bills included".' },
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'earlyBirdRooms',
+          type: 'number',
+          min: 0,
+          validate: wholeNumber,
+          defaultValue: 3,
+          admin: {
+            description:
+              'Early bird prices show until this many rooms are reserved. 0 turns the early bird off.',
+          },
+        },
+        {
+          name: 'earlyBirdLabel',
+          type: 'text',
+          defaultValue: EARLY_BIRD_LABEL,
+          admin: { description: 'Shown next to the early bird price.' },
+        },
+      ],
+    },
     { name: 'joinTitle', type: 'text', defaultValue: 'How to join' },
     {
       name: 'joinSteps',

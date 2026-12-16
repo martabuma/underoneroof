@@ -3,6 +3,7 @@ import { Bath, BedDouble, Maximize2, UsersRound } from 'lucide-react'
 import { WhatsappIcon } from '@/components/ui/BrandIcons'
 import { Button } from '@/components/ui/button'
 import { formatPrice } from '@/lib/content/format'
+import { EARLY_BIRD_LABEL, type RoomPrice } from '@/lib/content/pricing'
 import { asMediaList } from '@/lib/content/media'
 import { cn } from '@/lib/utils'
 import type { Room } from '@/payload-types'
@@ -11,12 +12,21 @@ import { RoomGallery } from './RoomGallery'
 
 type RoomCardProps = {
   room: Room
+  price: RoomPrice | null
+  earlyBirdLabel?: string | null
   currency: string
   priceNote?: string | null
   reserveHref: string | null
 }
 
-export function RoomCard({ room, currency, priceNote, reserveHref }: RoomCardProps) {
+export function RoomCard({
+  room,
+  price,
+  earlyBirdLabel,
+  currency,
+  priceNote,
+  reserveHref,
+}: RoomCardProps) {
   const photos = asMediaList(room.photos)
   const reserved = room.status === 'reserved'
   const details = [
@@ -61,10 +71,18 @@ export function RoomCard({ room, currency, priceNote, reserveHref }: RoomCardPro
         ) : null}
         <div className="mt-auto flex flex-wrap items-end justify-between gap-4 border-t border-sea/10 pt-5">
           <div className="flex flex-col">
-            {typeof room.price === 'number' ? (
+            {price ? (
               <>
+                {price.regular !== null ? (
+                  <span className="mb-1.5 flex items-center gap-2 text-sm">
+                    <s className="text-ink-faint">{formatPrice(price.regular, currency)}</s>
+                    <span className="font-semibold text-terracotta">
+                      {earlyBirdLabel || EARLY_BIRD_LABEL}
+                    </span>
+                  </span>
+                ) : null}
                 <span className="font-display-soft text-[1.75rem] leading-none text-sea">
-                  {formatPrice(room.price, currency)}
+                  {formatPrice(price.amount, currency)}
                 </span>
                 <span className="mt-1.5 text-xs text-ink-faint">{priceNote || 'per month'}</span>
               </>

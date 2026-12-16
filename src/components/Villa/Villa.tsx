@@ -1,6 +1,7 @@
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { type ContactLinks, roomWhatsappHref } from '@/lib/content/contact'
+import { earlyBirdOpen, roomPrice } from '@/lib/content/pricing'
 import type { Room, SiteSetting, Villa as VillaContent } from '@/payload-types'
 
 import { JoinSteps } from './JoinSteps'
@@ -16,6 +17,7 @@ type VillaProps = {
 
 export function Villa({ villa, rooms, settings, contact }: VillaProps) {
   if (!villa.heading?.title) return null
+  const earlyBird = earlyBirdOpen(rooms, villa.earlyBirdRooms)
   return (
     <section id="villa" data-field="arena" className="overflow-hidden bg-sand py-section text-sea">
       <div className="container-page">
@@ -39,6 +41,8 @@ export function Villa({ villa, rooms, settings, contact }: VillaProps) {
                 <Reveal as="li" key={room.id} delay={(index % 3) * 0.1}>
                   <RoomCard
                     room={room}
+                    price={roomPrice(room, earlyBird)}
+                    earlyBirdLabel={villa.earlyBirdLabel}
                     currency={settings.currency}
                     priceNote={villa.priceNote}
                     reserveHref={roomWhatsappHref(settings, room.name)}

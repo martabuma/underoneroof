@@ -1,0 +1,32 @@
+export const EARLY_BIRD_LABEL = 'Early bird'
+
+type PricedRoom = {
+  price?: number | null
+  earlyBirdPrice?: number | null
+  status?: string | null
+}
+
+export type RoomPrice = { amount: number; regular: number | null }
+
+export function earlyBirdOpen(
+  rooms: PricedRoom[],
+  earlyBirdRooms: number | null | undefined,
+): boolean {
+  if (!earlyBirdRooms || earlyBirdRooms <= 0) return false
+  return rooms.filter((room) => room.status === 'reserved').length < earlyBirdRooms
+}
+
+export function roomPrice(room: PricedRoom, earlyBird: boolean): RoomPrice | null {
+  if (typeof room.price !== 'number') return null
+  const early = room.earlyBirdPrice
+  const offered = earlyBird && room.status !== 'reserved'
+  if (
+    offered &&
+    typeof early === 'number' &&
+    early > 0 &&
+    Math.round(early) < Math.round(room.price)
+  ) {
+    return { amount: early, regular: room.price }
+  }
+  return { amount: room.price, regular: null }
+}

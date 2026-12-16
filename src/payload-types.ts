@@ -177,6 +177,10 @@ export interface Room {
    * Price for the whole month. Leave empty to show "Ask for price".
    */
   price?: number | null;
+  /**
+   * Lower price for the first bookings (set how many in "4. The villa"). The regular price shows crossed out next to it. Leave empty for no early bird.
+   */
+  earlyBirdPrice?: number | null;
   status: 'available' | 'reserved';
   /**
    * The first photo is the cover. Drag to reorder.
@@ -347,6 +351,7 @@ export interface RoomsSelect<T extends boolean = true> {
   guests?: T;
   sizeSqm?: T;
   price?: T;
+  earlyBirdPrice?: T;
   status?: T;
   photos?: T;
   updatedAt?: T;
@@ -613,6 +618,14 @@ export interface Villa {
    * Shown under every price, for example "per month, bills included".
    */
   priceNote?: string | null;
+  /**
+   * Early bird prices show until this many rooms are reserved. 0 turns the early bird off.
+   */
+  earlyBirdRooms?: number | null;
+  /**
+   * Shown next to the early bird price.
+   */
+  earlyBirdLabel?: string | null;
   joinTitle?: string | null;
   joinSteps?:
     | {
@@ -947,6 +960,8 @@ export interface VillaSelect<T extends boolean = true> {
       };
   roomsTitle?: T;
   priceNote?: T;
+  earlyBirdRooms?: T;
+  earlyBirdLabel?: T;
   joinTitle?: T;
   joinSteps?:
     | T
