@@ -3,20 +3,22 @@
 import { useMotionValueEvent, useScroll } from 'motion/react'
 import { useCallback, useRef, useState, type PointerEvent } from 'react'
 
-import { progressIndex } from '@/lib/ui/progressIndex'
+import { lastIndexAboveLine } from '@/lib/ui/lineIndex'
 import type { Media } from '@/payload-types'
 
-const LIST_SCROLL_OFFSET = ['start 0.6', 'end 0.4'] as const
+const ACTIVE_LINE = 0.55
 
 export function useIncluded(items: { photo: Media | null }[]) {
-  const count = items.length
   const listRef = useRef<HTMLUListElement>(null)
   const [scrolledIndex, setScrolledIndex] = useState(0)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  const { scrollYProgress } = useScroll({ target: listRef, offset: [...LIST_SCROLL_OFFSET] })
+  const { scrollY } = useScroll()
 
-  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
-    setScrolledIndex(progressIndex(progress, count))
+  useMotionValueEvent(scrollY, 'change', () => {
+    const list = listRef.current
+    if (!list) return
+    const tops = Array.from(list.children, (item) => item.getBoundingClientRect().top)
+    setScrolledIndex(lastIndexAboveLine(tops, window.innerHeight * ACTIVE_LINE))
   })
 
   const hoverItem = useCallback(
