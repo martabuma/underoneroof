@@ -10,6 +10,7 @@
 @custom-variant short (@media (height < 42rem));
 
 @theme {
+  --spacing-my-maps-header: 67px;
   --color-sand: #faf5eb;
   --color-sand-deep: #f2e8d6;
   --color-linen: #e8dcc6;
@@ -19,6 +20,7 @@
   --color-sea-soft: #2b4256;
   --color-gold: #c99254;
   --color-gold-soft: #e3c79f;
+  --color-gold-light: #ebb47c;
   --color-ink: #1c2d3d;
   --color-ink-muted: #56636f;
   --color-ink-faint: #8b939a;
@@ -62,6 +64,9 @@
   --text-day: clamp(1.25rem, 1.6vw, 1.625rem);
   --text-day--line-height: 1;
   --text-day--letter-spacing: -0.015em;
+  --text-block: clamp(1rem, 14cqi, 1.75rem);
+  --text-block--line-height: 1.15;
+  --text-block--letter-spacing: -0.01em;
   --text-h3: clamp(1.5rem, 1.9vw, 1.75rem);
   --text-h3--line-height: 1.2;
   --text-h3--letter-spacing: -0.01em;
@@ -251,6 +256,10 @@
   --field-muted: #c6cdd3;
 }
 
+.field-media {
+  --field-accent: var(--color-gold-light);
+}
+
 :root {
   transition:
     --field 700ms var(--ease-wash),
@@ -389,6 +398,11 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+@utility text-on-media {
+  filter: drop-shadow(0 0 0.25em color-mix(in srgb, var(--color-sea) 70%, transparent))
+    drop-shadow(0 0.03em 0.08em color-mix(in srgb, var(--color-sea) 60%, transparent));
 }
 
 @utility hero-scrim {

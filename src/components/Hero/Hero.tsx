@@ -37,14 +37,14 @@ export function Hero({ hero, host, contact, facts }: HeroProps) {
       <section
         id="top"
         data-field={HERO_FIELD}
-        className="field-navy relative flex min-h-svh flex-col justify-end overflow-hidden text-on-field"
+        className="field-navy field-media relative flex min-h-svh flex-col justify-end overflow-hidden text-on-field"
       >
         <div className="absolute inset-0">
           <HeroVideo video={video} videoPortrait={videoPortrait} poster={poster} />
         </div>
         <div aria-hidden className="hero-scrim absolute inset-0" />
         <div className="container-page relative flex flex-1 flex-col justify-center pt-28 sm:pt-32">
-          <HeroCopy {...copyProps} />
+          <HeroCopy {...copyProps} onMedia />
         </div>
       </section>
     )

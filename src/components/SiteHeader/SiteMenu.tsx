@@ -28,7 +28,14 @@ type SiteMenuProps = {
 
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const
 
-export function SiteMenu({ joinHref, joinLabel, facts, contact, hostPhoto, scrolled }: SiteMenuProps) {
+export function SiteMenu({
+  joinHref,
+  joinLabel,
+  facts,
+  contact,
+  hostPhoto,
+  scrolled,
+}: SiteMenuProps) {
   const { open, setOpen, goTo, onCloseAutoFocus, reduceMotion } = useSiteMenu()
   const external = joinHref.startsWith('http')
   return (
@@ -52,8 +59,18 @@ export function SiteMenu({ joinHref, joinLabel, facts, contact, hostPhoto, scrol
       >
         <SheetTitle className="sr-only">Menu</SheetTitle>
         <div className="flex min-h-full flex-col transition-opacity duration-150 group-data-[state=closed]:opacity-0">
-          <div className={cn('container-page flex items-center justify-between gap-6', scrolled ? 'py-3' : 'py-5')}>
-            <a href="#top" onClick={goTo} aria-label="Under One Roof, back to top" className="text-[1.0625rem] sm:text-xl">
+          <div
+            className={cn(
+              'container-page flex items-center justify-between gap-6',
+              scrolled ? 'py-3' : 'py-5',
+            )}
+          >
+            <a
+              href="#top"
+              onClick={goTo}
+              aria-label="Under One Roof, back to top"
+              className="text-[1.0625rem] sm:text-xl"
+            >
               <Logo lockup="two-line" />
             </a>
             <SheetClose asChild>
@@ -68,7 +85,10 @@ export function SiteMenu({ joinHref, joinLabel, facts, contact, hostPhoto, scrol
             </SheetClose>
           </div>
           <div className="container-page flex flex-1 flex-col gap-8 pt-2 short:gap-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] wide:grid wide:grid-cols-12 wide:content-center wide:gap-x-6 wide:gap-y-0">
-            <nav aria-label="Sections" className="flex flex-1 flex-col wide:col-span-7 wide:flex-none">
+            <nav
+              aria-label="Sections"
+              className="flex flex-1 flex-col wide:col-span-7 wide:flex-none"
+            >
               <ul className="grid max-h-[32.5rem] flex-1 grid-cols-2 grid-rows-[1.25fr_1fr_1fr] gap-3 wide:max-h-none wide:min-h-[min(35rem,calc(100dvh-9rem))] wide:flex-none">
                 {NAV_LINKS.map((link, index) => (
                   <motion.li
@@ -76,15 +96,15 @@ export function SiteMenu({ joinHref, joinLabel, facts, contact, hostPhoto, scrol
                     initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ ...POP_SPRING, delay: MENU_BLOCKS_DELAY + index * BLOCK_STAGGER }}
-                    className={cn(index === 0 && 'col-span-2')}
+                    className={cn('@container', index === 0 && 'col-span-2')}
                   >
                     <a
                       href={link.href}
                       onClick={goTo}
                       className={cn(
                         colorBlockVariants({ tone: link.tone }),
-                        'flex h-full min-h-22 flex-col justify-end gap-2 p-4 font-display font-bold whitespace-nowrap transition-transform duration-200 ease-rise hover:-translate-y-1 active:scale-[0.97] short:min-h-18 short:gap-1 short:p-3.5',
-                        index === 0 ? 'text-item' : 'text-h3',
+                        'flex h-full min-h-22 flex-col justify-end gap-2 p-4 font-display font-bold text-balance transition-transform duration-200 ease-rise hover:-translate-y-1 active:scale-[0.97] short:min-h-18 short:gap-1 short:p-3.5',
+                        index === 0 ? 'text-item' : 'text-block',
                       )}
                     >
                       {link.showsHost && hostPhoto ? (
@@ -112,7 +132,9 @@ export function SiteMenu({ joinHref, joinLabel, facts, contact, hostPhoto, scrol
               <div className="flex gap-3 wide:flex-col wide:items-start">
                 <Button asChild size="lg" variant="cta" className="flex-1 wide:flex-none">
                   <a href={joinHref} onClick={goTo} {...(external ? NEW_TAB : {})}>
-                    {contact.whatsapp && joinHref === contact.whatsapp ? <WhatsappIcon className="size-5" /> : null}
+                    {contact.whatsapp && joinHref === contact.whatsapp ? (
+                      <WhatsappIcon className="size-5" />
+                    ) : null}
                     {joinLabel}
                   </a>
                 </Button>
@@ -126,7 +148,11 @@ export function SiteMenu({ joinHref, joinLabel, facts, contact, hostPhoto, scrol
                     <a
                       href={contact.instagram}
                       onClick={goTo}
-                      aria-label={contact.instagramHandle ? `Instagram @${contact.instagramHandle}` : 'Instagram'}
+                      aria-label={
+                        contact.instagramHandle
+                          ? `Instagram @${contact.instagramHandle}`
+                          : 'Instagram'
+                      }
                       {...NEW_TAB}
                     >
                       <InstagramIcon className="size-5" />

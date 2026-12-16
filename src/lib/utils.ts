@@ -5,7 +5,8 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [
-        'eyebrow', 'credit',
+        'eyebrow',
+        'credit',
         'display-xl',
         'display-md',
         'display-sm',
@@ -17,15 +18,25 @@ const twMerge = extendTailwindMerge({
         'fact',
         'day',
         'h3',
+        'block',
         'lead-serif',
         'body',
         'caption',
       ],
       radius: ['card', 'photo', 'arch', 'frame', 'window', 'block'],
       shadow: ['soft', 'lift'],
-      spacing: ['gutter', 'section', 'heading', 'stack', 'content', 'group'],
+      spacing: ['gutter', 'section', 'heading', 'stack', 'content', 'group', 'my-maps-header'],
       ease: ['soft', 'drift', 'rise', 'wash'],
-      animate: ['accordion-down', 'accordion-up', 'rise', 'reveal', 'menu-in', 'menu-out', 'menu-fade-in', 'menu-fade-out'],
+      animate: [
+        'accordion-down',
+        'accordion-up',
+        'rise',
+        'reveal',
+        'menu-in',
+        'menu-out',
+        'menu-fade-in',
+        'menu-fade-out',
+      ],
     },
   },
 })

@@ -24,7 +24,9 @@ export function Week({ week }: WeekProps) {
   }))
   const photos = (week.photos ?? []).flatMap((entry) => {
     const media = asMedia(entry.photo)
-    return media ? [{ id: entry.id ?? media.id, media, time: entry.time, caption: entry.caption }] : []
+    return media
+      ? [{ id: entry.id ?? media.id, media, time: entry.time, caption: entry.caption }]
+      : []
   })
   return (
     <section id="week" data-field="blush" className="py-section text-on-field">
@@ -33,17 +35,23 @@ export function Week({ week }: WeekProps) {
           <h2 className="font-display text-title font-bold">
             <RiseWords text={week.heading.title} stagger={0.05} duration={0.6} />
           </h2>
-          {week.heading.lead ? <p className="text-lg font-bold text-pretty">{week.heading.lead}</p> : null}
-          {week.heading.intro ? <p className="max-w-[60ch] text-body text-pretty">{week.heading.intro}</p> : null}
+          {week.heading.lead ? (
+            <p className="text-lg font-bold text-pretty">{week.heading.lead}</p>
+          ) : null}
+          {week.heading.intro ? (
+            <p className="max-w-[60ch] text-body text-pretty">{week.heading.intro}</p>
+          ) : null}
         </div>
         <WeekCalendar events={calendar} rows={weekRowCount(placements)} />
         {week.afterTitle ? (
-          <div className="mt-group flex flex-col gap-heading">
-            <p className="font-display text-title font-bold text-field-accent">
-              <RiseWords text={week.afterTitle} stagger={0.05} duration={0.6} />
+          <div className="mt-group flex flex-col gap-1">
+            <p className="font-display text-lead-serif font-bold text-field-accent">
+              {week.afterTitle}
             </p>
             {week.afterText ? (
-              <p className="max-w-[36ch] font-display text-lead-serif text-pretty">{week.afterText}</p>
+              <p className="max-w-[48ch] text-body text-pretty text-field-muted">
+                {week.afterText}
+              </p>
             ) : null}
           </div>
         ) : null}
