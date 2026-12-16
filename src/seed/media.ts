@@ -1,7 +1,7 @@
 export const SEED_MEDIA = {
-  heroVideo: { file: 'hero-house.mp4', alt: 'Walk around the Under One Roof coliving villa in Da Nang: facade, gate, entrance, garden and pool' },
+  heroVideo: { file: 'hero-house.mp4', alt: 'Walk around the Under One Roof coliving villa in Da Nang: gate, entrance, garden and pool' },
   heroVideoPortrait: { file: 'hero-house-portrait.mp4', alt: 'Walk around the Under One Roof coliving villa in Da Nang, vertical version for phones' },
-  heroPoster: { file: 'hero-house-poster.jpg', alt: 'Street view of the Under One Roof coliving villa in Da Nang, white facade with arched wooden balconies' },
+  heroPoster: { file: 'hero-house-poster.jpg', alt: 'Wooden gate of the Under One Roof coliving villa in Da Nang' },
   villaAerial: { file: 'villa-aerial.jpg', alt: 'Aerial view of the Under One Roof coliving villa in Da Nang, Vietnam' },
   poolSunset: { file: 'pool-sunset.jpg', alt: 'Private pool of the coliving villa in Da Nang at sunset' },
   entrance: { file: 'entrance.jpg', alt: 'Entrance of the Under One Roof coliving villa in Da Nang' },
