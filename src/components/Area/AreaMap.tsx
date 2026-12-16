@@ -15,23 +15,25 @@ export function AreaMap({ lat, lng, radiusMeters }: AreaMapProps) {
   const center = useMemo(() => ({ lat, lng }), [lat, lng])
   const containerRef = useAreaMap(center, radiusMeters)
   return (
-    <a
-      href={googleMapsAreaUrl(center)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Open the area around the villa in Google Maps"
-      className="group absolute inset-0 block"
-    >
-      <div ref={containerRef} aria-hidden className="size-full" />
-      <span
-        className={cn(
-          buttonVariants({ variant: 'light', size: 'sm' }),
-          'absolute top-4 right-4 shadow-soft group-hover:bg-white',
-        )}
+    <div className="group absolute inset-0">
+      <div ref={containerRef} className="size-full" />
+      <a
+        href={googleMapsAreaUrl(center)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="absolute inset-0 flex items-start justify-end p-4"
       >
-        Open in Google Maps
-        <ArrowUpRight />
-      </span>
-    </a>
+        <span
+          className={cn(
+            buttonVariants({ variant: 'light', size: 'sm' }),
+            'shadow-soft group-hover:bg-white',
+          )}
+        >
+          Open in Google Maps
+          <ArrowUpRight />
+          <span className="sr-only">, area around the villa</span>
+        </span>
+      </a>
+    </div>
   )
 }
