@@ -2,6 +2,7 @@ import * as migration_20261215_150439_initial from './20261215_150439_initial'
 import * as migration_20261216_083718_hero_video_portrait from './20261216_083718_hero_video_portrait'
 import * as migration_20261216_094325_area_map_circle from './20261216_094325_area_map_circle'
 import * as migration_20261216_125153_early_bird from './20261216_125153_early_bird'
+import * as migration_20261216_135129_about_heading_intro from './20261216_135129_about_heading_intro'
 
 export const migrations = [
   {
@@ -23,5 +24,10 @@ export const migrations = [
     up: migration_20261216_125153_early_bird.up,
     down: migration_20261216_125153_early_bird.down,
     name: '20261216_125153_early_bird',
+  },
+  {
+    up: migration_20261216_135129_about_heading_intro.up,
+    down: migration_20261216_135129_about_heading_intro.down,
+    name: '20261216_135129_about_heading_intro',
   },
 ]

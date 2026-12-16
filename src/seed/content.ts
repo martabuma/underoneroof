@@ -45,30 +45,22 @@ export function landingGlobals(media: MediaIds): LandingSeed {
       secondaryCta: 'See the villa',
     },
     about: {
-      heading: { title: 'What is *Under One Roof*?', lead: 'Coliving in Da Nang, made simple.' },
+      heading: {
+        title: 'What is *Under One Roof*?',
+        lead: 'A home in Da Nang, with your people already in it.',
+        intro:
+          '7 remote workers. One villa. One month. Your own space, a shared life. 15\u00a0Feb\u00a0– 15\u00a0Mar\u00a02027.',
+      },
       chapters: [
+        { title: 'Small on purpose', text: 'Seven people, so you really get to know everyone.' },
+        { title: 'One month, no strings', text: 'Live in Da Nang, then keep travelling.' },
+        { title: 'Ready when you land', text: 'Room, fast wifi, breakfast and people, all set.' },
         {
-          text: "Coliving means sharing a home with other remote workers and digital nomads: you have your own room, and you share the kitchen, the rooftop and everyday life. You arrive in a new city and you're not starting from zero. There's always someone to grab a coffee with, explore the city with or just chat with after work.",
-        },
-        {
-          text: "Under One Roof is a coliving pop-up: a home that exists for just one month. From 15 February to 15 March 2027, we're opening a villa in Da Nang, Vietnam, for only 7 people. One house, one month, one small community.",
+          title: 'A host in the house',
+          text: 'Our community manager lives with you and helps you settle in.',
         },
       ],
       photos: [media.villaAerial, media.poolSunset, media.entrance],
-      benefitsTitle: 'Why a pop-up coliving?',
-      benefits: [
-        { title: 'Small group', text: 'Seven people, so you actually get to know everyone.' },
-        { title: 'No long commitment', text: 'One month in Da Nang, then keep travelling.' },
-        { title: 'Ready when you arrive', text: 'Room, fast wifi, breakfast and people: all set.' },
-        {
-          title: 'Someone on your side',
-          text: 'A community manager lives in the house to help you settle in.',
-        },
-        {
-          title: 'Better than a hostel, more social than an Airbnb',
-          text: 'Your own space, with a community next door.',
-        },
-      ],
     },
     included: {
       heading: {
@@ -157,7 +149,7 @@ export function landingGlobals(media: MediaIds): LandingSeed {
         },
         {
           title: 'Local lunch',
-          text: "Lunch together at one of Da Nang's best local spots.",
+          text: "We have lunch together at one of Da Nang's best local spots.",
           startDay: 'tue',
           span: 1,
           tone: 'terracotta',
@@ -170,7 +162,7 @@ export function landingGlobals(media: MediaIds): LandingSeed {
           tone: 'terracotta',
         },
         {
-          title: 'Weekend trips',
+          title: 'Explore',
           text: 'Day trips and getaways around Da Nang and Hoi An.',
           startDay: 'sat',
           span: 2,
@@ -187,7 +179,7 @@ export function landingGlobals(media: MediaIds): LandingSeed {
         {
           title: 'Get moving',
           text: 'Join pickleball, beach volley or padel games.',
-          when: 'Any day',
+          when: 'During the week',
           startDay: 'mon',
           span: 5,
           tone: 'gold',
@@ -216,11 +208,9 @@ export function landingGlobals(media: MediaIds): LandingSeed {
       photo: media.marta,
       bio: [
         "Hi, I'm Marta 👋",
-        "I'm from Spain, and I've been living a nomadic life for about 10 years: always slow travel, never rushing. For the last two years, Southeast Asia has been home.",
-        "Somewhere along the way, I discovered what changed everything for me: community. The people who were there in the good moments, and in the not-so-good ones too. Finding my people made every place feel like home, and that's exactly what I want to create for you in Da Nang.",
-        "By trade, I'm a project manager. But I wanted a real change, so I became community manager at Alt Ping River coliving in Chiang Mai. I loved it so much that I decided to build my own: Under One Roof.",
-        "You'll usually find me cooking for too many people, playing pickleball, hunting for good food or in a long conversation that somehow lasts until midnight. I'm a big fan of the kind of laughs that leave you out of breath.",
-        "I'll be living in the house with you, ready to help with anything: visas, motorbikes, the best local spots or just a chat.",
+        "I'm from Spain, and I've been slow travelling for about 10 years, the last two in Southeast Asia. Along the way I learned that what makes a place feel like home is the people. That's what this month in Da Nang is all about.",
+        "I'm a project manager by trade, but I wanted a real change, so I became community manager at Alt Ping River coliving in Chiang Mai. That's where I found what I love most: bringing people together.",
+        "You'll find me hunting for good food, playing pickleball or in a conversation that somehow lasts until midnight. I'll be living in the house with you, ready to help with visas, motorbikes, the best local spots or just a chat.",
       ].join('\n\n'),
       signOff: 'See you under one roof!',
       cta: 'Say hi on WhatsApp',

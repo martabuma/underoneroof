@@ -505,9 +505,10 @@ export interface About {
      * Bold line right under the title. Good place for the main search words.
      */
     lead?: string | null;
+    intro?: string | null;
   };
   /**
-   * The short story told in order: what coliving is, then this pop-up. The title is optional.
+   * The numbered points next to the photos, in order. The title is optional.
    */
   chapters?:
     | {
@@ -890,6 +891,7 @@ export interface AboutSelect<T extends boolean = true> {
         eyebrow?: T;
         title?: T;
         lead?: T;
+        intro?: T;
       };
   chapters?:
     | T
