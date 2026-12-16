@@ -1,7 +1,7 @@
 import type { ContactLinks } from '@/lib/content/contact'
 import { asMedia } from '@/lib/content/media'
 import { splitWords } from '@/lib/content/words'
-import { FEATURES } from '@/lib/featureFlags'
+import { FEATURES, HERO_FIELD } from '@/lib/featureFlags'
 import type { CommunityManager, Hero as HeroContent } from '@/payload-types'
 
 import { HeroCopy } from './HeroCopy'
@@ -36,7 +36,7 @@ export function Hero({ hero, host, contact, facts }: HeroProps) {
     return (
       <section
         id="top"
-        data-field="navy"
+        data-field={HERO_FIELD}
         className="field-navy relative flex min-h-svh flex-col justify-end overflow-hidden text-on-field"
       >
         <div className="absolute inset-0">
@@ -50,7 +50,7 @@ export function Hero({ hero, host, contact, facts }: HeroProps) {
     )
   }
   return (
-    <section id="top" data-field="arena" className="text-on-field">
+    <section id="top" data-field={HERO_FIELD} className="text-on-field">
       <div className="container-page pt-28 sm:pt-36">
         <HeroCopy {...copyProps} />
       </div>

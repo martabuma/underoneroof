@@ -4,3 +4,5 @@ export const FEATURES = {
   includedCard: true,
   areaMap: 'circle' as 'circle' | 'myMaps',
 }
+
+export const HERO_FIELD = FEATURES.heroVariant === 'overlay' ? 'navy' : 'arena'
