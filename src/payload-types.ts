@@ -627,6 +627,10 @@ export interface Villa {
    * Shown next to the early bird price.
    */
   earlyBirdLabel?: string | null;
+  /**
+   * Shown above the rooms while the early bird is on. {rooms} becomes the number of early bird rooms.
+   */
+  earlyBirdNote?: string | null;
   joinTitle?: string | null;
   joinSteps?:
     | {
@@ -964,6 +968,7 @@ export interface VillaSelect<T extends boolean = true> {
   priceNote?: T;
   earlyBirdRooms?: T;
   earlyBirdLabel?: T;
+  earlyBirdNote?: T;
   joinTitle?: T;
   joinSteps?:
     | T

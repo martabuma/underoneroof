@@ -11,7 +11,7 @@ type RevealProps = {
   className?: string
   delay?: number
   y?: number
-  as?: 'div' | 'li' | 'section' | 'span'
+  as?: 'div' | 'li' | 'p' | 'section' | 'span'
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const

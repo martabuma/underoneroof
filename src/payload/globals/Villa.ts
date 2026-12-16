@@ -1,4 +1,4 @@
-import { EARLY_BIRD_LABEL } from '@/lib/content/pricing'
+import { EARLY_BIRD_LABEL, EARLY_BIRD_NOTE, EARLY_BIRD_ROOMS_TOKEN } from '@/lib/content/pricing'
 
 import { imageField } from '../fields/image'
 import { wholeNumber } from '../fields/wholeNumber'
@@ -47,6 +47,14 @@ export const Villa = landingGlobal({
           admin: { description: 'Shown next to the early bird price.' },
         },
       ],
+    },
+    {
+      name: 'earlyBirdNote',
+      type: 'text',
+      defaultValue: EARLY_BIRD_NOTE,
+      admin: {
+        description: `Shown above the rooms while the early bird is on. ${EARLY_BIRD_ROOMS_TOKEN} becomes the number of early bird rooms.`,
+      },
     },
     { name: 'joinTitle', type: 'text', defaultValue: 'How to join' },
     {

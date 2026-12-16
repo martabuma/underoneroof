@@ -1,7 +1,7 @@
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { type ContactLinks, roomWhatsappHref } from '@/lib/content/contact'
-import { earlyBirdOpen, roomPrice } from '@/lib/content/pricing'
+import { earlyBirdNote, earlyBirdOpen, roomPrice } from '@/lib/content/pricing'
 import type { Room, SiteSetting, Villa as VillaContent } from '@/payload-types'
 
 import { JoinSteps } from './JoinSteps'
@@ -18,6 +18,7 @@ type VillaProps = {
 export function Villa({ villa, rooms, settings, contact }: VillaProps) {
   if (!villa.heading?.title) return null
   const earlyBird = earlyBirdOpen(rooms, villa.earlyBirdRooms)
+  const note = earlyBird ? earlyBirdNote(villa.earlyBirdNote, villa.earlyBirdRooms) : null
   return (
     <section id="villa" data-field="arena" className="overflow-hidden bg-sand py-section text-sea">
       <div className="container-page">
@@ -36,6 +37,11 @@ export function Villa({ villa, rooms, settings, contact }: VillaProps) {
                 available
               </p>
             </Reveal>
+            {note ? (
+              <Reveal as="p" className="mt-3 text-body font-semibold text-pretty text-terracotta">
+                {note}
+              </Reveal>
+            ) : null}
             <ul className="mt-content grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {rooms.map((room, index) => (
                 <Reveal as="li" key={room.id} delay={(index % 3) * 0.1}>

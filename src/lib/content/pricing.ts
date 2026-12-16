@@ -1,4 +1,6 @@
 export const EARLY_BIRD_LABEL = 'Early bird'
+export const EARLY_BIRD_ROOMS_TOKEN = '{rooms}'
+export const EARLY_BIRD_NOTE = `Early bird prices for the first ${EARLY_BIRD_ROOMS_TOKEN} rooms booked, whichever they are.`
 
 type PricedRoom = {
   price?: number | null
@@ -29,4 +31,13 @@ export function roomPrice(room: PricedRoom, earlyBird: boolean): RoomPrice | nul
     return { amount: early, regular: room.price }
   }
   return { amount: room.price, regular: null }
+}
+
+export function earlyBirdNote(
+  template: string | null | undefined,
+  earlyBirdRooms: number | null | undefined,
+): string | null {
+  const text = template?.trim()
+  if (!text || !earlyBirdRooms) return null
+  return text.split(EARLY_BIRD_ROOMS_TOKEN).join(String(earlyBirdRooms))
 }
