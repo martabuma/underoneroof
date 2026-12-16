@@ -33,15 +33,15 @@ export default async function HomePage() {
         hostPhoto={asMedia(landing.communityManager.photo)}
       />
       <main>
-        <Hero
-          hero={landing.hero}
-          host={landing.communityManager}
-          contact={contact}
-          facts={facts}
-        />
+        <Hero hero={landing.hero} host={landing.communityManager} contact={contact} facts={facts} />
         <About about={landing.about} />
         <Included included={landing.included} />
-        <Villa villa={landing.villa} rooms={landing.rooms} settings={landing.settings} />
+        <Villa
+          villa={landing.villa}
+          rooms={landing.rooms}
+          settings={landing.settings}
+          contact={contact}
+        />
         <Week week={landing.week} />
         <CommunityManager manager={landing.communityManager} contact={contact} />
         <WhyDaNang content={landing.whyDaNang} />

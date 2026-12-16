@@ -1,32 +1,40 @@
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { roomWhatsappHref } from '@/lib/content/contact'
+import { type ContactLinks, roomWhatsappHref } from '@/lib/content/contact'
 import type { Room, SiteSetting, Villa as VillaContent } from '@/payload-types'
 
 import { JoinSteps } from './JoinSteps'
 import { RoomCard } from './RoomCard'
 import { VillaSpaces } from './VillaSpaces'
 
-type VillaProps = { villa: VillaContent; rooms: Room[]; settings: SiteSetting }
+type VillaProps = {
+  villa: VillaContent
+  rooms: Room[]
+  settings: SiteSetting
+  contact: ContactLinks
+}
 
-export function Villa({ villa, rooms, settings }: VillaProps) {
+export function Villa({ villa, rooms, settings, contact }: VillaProps) {
   if (!villa.heading?.title) return null
   return (
     <section id="villa" data-field="arena" className="overflow-hidden bg-sand py-section text-sea">
       <div className="container-page">
         <SectionHeading {...villa.heading} />
-        <div className="mt-14 lg:mt-20">
+        <div className="mt-content">
           <VillaSpaces spaces={villa.spaces ?? []} />
         </div>
         {rooms.length > 0 ? (
-          <div className="mt-24 lg:mt-32">
+          <div className="mt-group">
             <Reveal className="flex flex-wrap items-end justify-between gap-4">
-              <h3 className="font-display-soft text-display-md text-sea">{villa.roomsTitle || 'Pick your room'}</h3>
+              <h3 className="font-display-soft text-display-md text-sea">
+                {villa.roomsTitle || 'Pick your room'}
+              </h3>
               <p className="text-sm text-ink-muted">
-                {rooms.filter((room) => room.status !== 'reserved').length} of {rooms.length} rooms available
+                {rooms.filter((room) => room.status !== 'reserved').length} of {rooms.length} rooms
+                available
               </p>
             </Reveal>
-            <ul className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <ul className="mt-content grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {rooms.map((room, index) => (
                 <Reveal as="li" key={room.id} delay={(index % 3) * 0.1}>
                   <RoomCard
@@ -40,7 +48,12 @@ export function Villa({ villa, rooms, settings }: VillaProps) {
             </ul>
           </div>
         ) : null}
-        <JoinSteps title={villa.joinTitle || 'How to join'} steps={villa.joinSteps ?? []} />
+        <JoinSteps
+          title={villa.joinTitle || 'How to join'}
+          steps={villa.joinSteps ?? []}
+          whatsapp={contact.whatsapp}
+          ctaLabel="Say hi on WhatsApp"
+        />
       </div>
     </section>
   )

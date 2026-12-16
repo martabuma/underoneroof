@@ -1,12 +1,15 @@
 import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
-import { mapEmbedUrl } from '@/lib/content/map'
+import { DEFAULT_AREA_RADIUS, MY_MAPS_EMBED_URL } from '@/lib/content/map'
+import { FEATURES } from '@/lib/featureFlags'
 import type { Area as AreaContent } from '@/payload-types'
+
+import { AreaMap } from './AreaMap'
 
 type AreaProps = { area: AreaContent }
 
 export function Area({ area }: AreaProps) {
-  if (!area.heading?.title || !area.mapQuery) return null
+  if (!area.heading?.title) return null
   const places = area.places ?? []
   return (
     <section id="area" data-field="arena" className="bg-sand py-section text-sea">
@@ -40,13 +43,20 @@ export function Area({ area }: AreaProps) {
         </div>
         <Reveal delay={0.15} className="lg:col-span-7">
           <div className="relative aspect-[4/5] w-full overflow-hidden rounded-photo bg-sand-deep shadow-soft sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[32rem]">
-            <iframe
-              title="Map of the area"
-              src={mapEmbedUrl(area.mapQuery)}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="absolute inset-0 size-full border-0 [filter:sepia(0.18)_saturate(0.85)]"
-            />
+            {FEATURES.areaMap === 'myMaps' ? (
+              <iframe
+                title="Map of the area around the villa"
+                src={MY_MAPS_EMBED_URL}
+                loading="lazy"
+                className="absolute inset-0 size-full border-0"
+              />
+            ) : (
+              <AreaMap
+                lat={area.mapLatitude}
+                lng={area.mapLongitude}
+                radiusMeters={area.mapRadius ?? DEFAULT_AREA_RADIUS}
+              />
+            )}
           </div>
         </Reveal>
       </div>

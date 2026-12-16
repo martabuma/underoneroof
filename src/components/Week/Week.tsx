@@ -29,8 +29,8 @@ export function Week({ week }: WeekProps) {
   return (
     <section id="week" data-field="blush" className="py-section text-on-field">
       <div className="container-page">
-        <div className="mb-14 flex max-w-4xl flex-col gap-5 lg:mb-20">
-          <h2 className="font-display text-display-l font-bold">
+        <div className="mb-content flex max-w-4xl flex-col gap-heading">
+          <h2 className="font-display text-title font-bold">
             <RiseWords text={week.heading.title} stagger={0.05} duration={0.6} />
           </h2>
           {week.heading.lead ? <p className="text-lg font-bold text-pretty">{week.heading.lead}</p> : null}
@@ -38,8 +38,8 @@ export function Week({ week }: WeekProps) {
         </div>
         <WeekCalendar events={calendar} rows={weekRowCount(placements)} />
         {week.afterTitle ? (
-          <div className="mt-24 flex flex-col gap-4 lg:mt-32">
-            <p className="font-display text-display-l font-bold text-field-accent">
+          <div className="mt-group flex flex-col gap-heading">
+            <p className="font-display text-title font-bold text-field-accent">
               <RiseWords text={week.afterTitle} stagger={0.05} duration={0.6} />
             </p>
             {week.afterText ? (
@@ -53,7 +53,7 @@ export function Week({ week }: WeekProps) {
             captions={photos.map((photo) => photo.caption)}
             label="A week at Under One Roof"
           >
-            <Reveal className="mt-16 grid gap-6 sm:grid-cols-3 lg:mt-20">
+            <Reveal className="mt-content grid gap-6 sm:grid-cols-3">
               {photos.map((photo, index) => (
                 <CaptionedPhoto
                   key={photo.id}

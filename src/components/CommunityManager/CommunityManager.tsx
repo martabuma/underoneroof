@@ -1,5 +1,4 @@
-import { WhatsappIcon } from '@/components/ui/BrandIcons'
-import { Button } from '@/components/ui/button'
+import { WhatsappButton } from '@/components/Contact/WhatsappButton'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { Emphasized } from '@/components/ui/Emphasized'
 import { MediaImage } from '@/components/ui/MediaImage'
@@ -26,22 +25,32 @@ export function CommunityManager({ manager, contact }: CommunityManagerProps) {
             className="absolute -bottom-6 -left-2 -z-10 hidden size-40 rounded-full border border-gold/50 sm:block lg:-left-8"
           />
         </Reveal>
-        <div className="flex flex-col gap-7 lg:col-span-7 lg:pl-6">
-          <Reveal className="flex flex-col gap-6">
+        <div className="flex flex-col gap-stack lg:col-span-7 lg:pl-6">
+          <Reveal className="flex flex-col gap-heading">
             {manager.heading?.eyebrow ? <Eyebrow>{manager.heading.eyebrow}</Eyebrow> : null}
             {manager.heading?.title ? (
-              <h2 className="font-display-soft text-display-lg text-balance text-sea">
+              <h2 className="font-display-soft text-title text-balance text-sea">
                 <Emphasized text={manager.heading.title} emphasisClassName="text-terracotta" />
               </h2>
             ) : null}
-            {manager.heading?.lead ? <p className="text-lead font-semibold text-pretty text-sea">{manager.heading.lead}</p> : null}
+            {manager.heading?.lead ? (
+              <p className="text-lead font-semibold text-pretty text-sea">{manager.heading.lead}</p>
+            ) : null}
           </Reveal>
           <Reveal delay={0.1} className="flex items-baseline gap-4">
-            <span className="font-display-soft text-display-md text-terracotta">{manager.name}</span>
-            {manager.role ? <span className="text-sm tracking-wide text-ink-muted uppercase">{manager.role}</span> : null}
+            <span className="font-display-soft text-display-sm text-terracotta">
+              {manager.name}
+            </span>
+            {manager.role ? (
+              <span className="text-sm tracking-wide text-ink-muted uppercase">{manager.role}</span>
+            ) : null}
           </Reveal>
           <Reveal delay={0.2}>
-            <Paragraphs text={manager.bio} className="max-w-2xl" paragraphClassName="text-lead text-ink-muted" />
+            <Paragraphs
+              text={manager.bio}
+              className="max-w-2xl"
+              paragraphClassName="text-lead text-ink-muted"
+            />
           </Reveal>
           {manager.signOff ? (
             <Reveal delay={0.3}>
@@ -52,12 +61,7 @@ export function CommunityManager({ manager, contact }: CommunityManagerProps) {
           ) : null}
           {contact.whatsapp ? (
             <Reveal delay={0.4}>
-              <Button asChild size="lg">
-                <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
-                  <WhatsappIcon className="size-5" />
-                  {manager.cta || 'Say hi on WhatsApp'}
-                </a>
-              </Button>
+              <WhatsappButton href={contact.whatsapp} label={manager.cta || 'Say hi on WhatsApp'} />
             </Reveal>
           ) : null}
         </div>

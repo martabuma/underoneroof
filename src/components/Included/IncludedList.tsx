@@ -13,24 +13,23 @@ export type IncludedEntry = { id: string; title: string; text: string | null; ph
 type IncludedListProps = { items: IncludedEntry[] }
 
 export function IncludedList({ items }: IncludedListProps) {
-  const { activeIndex, activePhoto, hoveredIndex, setHoveredIndex, registerItem } =
+  const { listRef, activeIndex, activePhoto, hoveredIndex, hoverItem, clearHover } =
     useIncluded(items)
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
-      <ul className="flex flex-col gap-3 lg:col-span-7" onMouseLeave={() => setHoveredIndex(null)}>
+      <ul ref={listRef} className="flex flex-col gap-3 lg:col-span-6" onPointerLeave={clearHover}>
         {items.map((item, index) => {
           const active = index === activeIndex
           return (
             <li
               key={item.id}
-              ref={registerItem(index)}
-              onMouseEnter={() => setHoveredIndex(index)}
+              onPointerEnter={hoverItem(index)}
               className={cn(
                 'transition-opacity duration-150 ease-rise',
                 hoveredIndex !== null && !active && 'opacity-55',
               )}
             >
-              <h3 className="font-display text-item font-bold text-balance">{item.title}</h3>
+              <h3 className="font-display text-list font-bold text-balance">{item.title}</h3>
               {item.text ? (
                 <div
                   className={cn(
@@ -47,9 +46,9 @@ export function IncludedList({ items }: IncludedListProps) {
           )
         })}
       </ul>
-      <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
+      <div className="hidden lg:col-span-6 lg:col-start-7 lg:block">
         <PhotoViewer photos={activePhoto ? [activePhoto] : []} label="What's included">
-          <div className="sticky top-[18vh] aspect-[4/5] overflow-hidden rounded-frame">
+          <div className="sticky top-[18vh] aspect-[3/2] overflow-hidden rounded-frame">
             {items.map((item, index) =>
               item.photo ? (
                 <div
@@ -60,7 +59,7 @@ export function IncludedList({ items }: IncludedListProps) {
                     index === activeIndex ? 'opacity-100' : 'opacity-0',
                   )}
                 >
-                  <MediaImage media={item.photo} sizes="(min-width: 1024px) 30vw, 0px" />
+                  <MediaImage media={item.photo} sizes="(min-width: 1024px) 45vw, 0px" />
                 </div>
               ) : null,
             )}

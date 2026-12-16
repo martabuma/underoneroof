@@ -1,9 +1,11 @@
 import { ArrowUpRight } from 'lucide-react'
 
-import { InstagramIcon, WhatsappIcon } from '@/components/ui/BrandIcons'
+import { InstagramIcon } from '@/components/ui/BrandIcons'
 import { Button } from '@/components/ui/button'
 import type { ContactLinks } from '@/lib/content/contact'
 import { cn } from '@/lib/utils'
+
+import { WhatsappButton } from './WhatsappButton'
 
 type ContactActionsProps = {
   contact: ContactLinks
@@ -22,12 +24,11 @@ export function ContactActions({
   return (
     <div className={cn('flex flex-wrap items-center gap-3', className)}>
       {contact.whatsapp ? (
-        <Button asChild size="lg" variant={tone === 'light' ? 'light' : 'default'}>
-          <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">
-            <WhatsappIcon className="size-5" />
-            {whatsappLabel}
-          </a>
-        </Button>
+        <WhatsappButton
+          href={contact.whatsapp}
+          label={whatsappLabel}
+          variant={tone === 'light' ? 'light' : 'default'}
+        />
       ) : null}
       {contact.instagram ? (
         <Button asChild size="lg" variant={tone === 'light' ? 'outline-light' : 'outline'}>

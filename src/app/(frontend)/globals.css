@@ -36,9 +36,6 @@
   --text-display-xl: clamp(3.25rem, 9vw, 8.5rem);
   --text-display-xl--line-height: 0.92;
   --text-display-xl--letter-spacing: -0.035em;
-  --text-display-lg: clamp(2.5rem, 6vw, 5.25rem);
-  --text-display-lg--line-height: 0.98;
-  --text-display-lg--letter-spacing: -0.03em;
   --text-display-md: clamp(1.875rem, 3.6vw, 3rem);
   --text-display-md--line-height: 1.05;
   --text-display-md--letter-spacing: -0.02em;
@@ -47,18 +44,18 @@
   --text-display-sm--letter-spacing: -0.01em;
   --text-lead: clamp(1.0625rem, 1.4vw, 1.25rem);
   --text-lead--line-height: 1.6;
-  --text-hero: clamp(3.25rem, 9.2vw, 8.5rem);
+  --text-hero: clamp(2.75rem, 6.5vw, 6rem);
   --text-hero--line-height: 0.95;
   --text-hero--letter-spacing: -0.035em;
-  --text-display-l: clamp(2.5rem, 6vw, 5.5rem);
-  --text-display-l--line-height: 1;
-  --text-display-l--letter-spacing: -0.03em;
   --text-title: clamp(2rem, 4vw, 3.5rem);
   --text-title--line-height: 1.05;
   --text-title--letter-spacing: -0.02em;
   --text-item: clamp(2.25rem, 4.4vw, 4rem);
   --text-item--line-height: 1.1;
   --text-item--letter-spacing: -0.025em;
+  --text-list: clamp(1.625rem, 2.6vw, 2.5rem);
+  --text-list--line-height: 1.1;
+  --text-list--letter-spacing: -0.02em;
   --text-fact: clamp(1.25rem, 2.2vw, 2rem);
   --text-fact--line-height: 1.15;
   --text-fact--letter-spacing: -0.015em;
@@ -77,6 +74,10 @@
 
   --spacing-section: clamp(5.5rem, 12vw, 10rem);
   --spacing-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --spacing-heading: 1rem;
+  --spacing-stack: clamp(1.25rem, 2vw, 1.75rem);
+  --spacing-content: clamp(2rem, 3.5vw, 3rem);
+  --spacing-group: clamp(3.5rem, 6vw, 5rem);
 
   --radius-card: 1.5rem;
   --radius-photo: 1.75rem;
@@ -390,23 +391,25 @@
   }
 }
 
-@utility hero-window {
-  --p: 0;
-  --window-margin: max(var(--spacing-gutter), calc((100vw - 88rem) / 2 + var(--spacing-gutter)));
-  --window-ratio: 1.25;
+@utility hero-scrim {
+  background-image:
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-sea) 45%, transparent) 0%, transparent 18%),
+    linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-sea) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-sea) 60%, transparent) 45%,
+      color-mix(in srgb, var(--color-sea) 15%, transparent) 75%,
+      color-mix(in srgb, var(--color-sea) 40%, transparent) 100%
+    );
   @media (width >= 48rem) {
-    --window-ratio: 0.5625;
+    background-image:
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-sea) 45%, transparent) 0%, transparent 18%),
+      linear-gradient(to top, color-mix(in srgb, var(--color-sea) 80%, transparent) 0%, transparent 45%),
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--color-sea) 75%, transparent) 0%,
+        color-mix(in srgb, var(--color-sea) 40%, transparent) 40%,
+        transparent 70%
+      );
   }
 }
-
-@utility hero-window-clip {
-  clip-path: inset(
-    0 calc(var(--window-margin) * (1 - var(--p)))
-      calc(max(0px, 100svh - (100vw - 2 * var(--window-margin)) * var(--window-ratio)) * (1 - var(--p)))
-      calc(var(--window-margin) * (1 - var(--p))) round calc(var(--radius-window) * (1 - var(--p)))
-  );
-  @media (prefers-reduced-motion: reduce) {
-    clip-path: none;
-  }
-}
-

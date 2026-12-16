@@ -30,9 +30,18 @@ export const Hero = landingGlobal({
       type: 'upload',
       relationTo: 'media',
       filterOptions: { mimeType: { contains: 'video' } },
-      admin: { description: 'Short loop without sound, 15 to 30 seconds, MP4.' },
+      label: 'Video, landscape',
+      admin: { description: 'Loop without sound, MP4, 1920x1080. Shown on computers and landscape screens.' },
     },
-    imageField({ name: 'poster', required: true, description: 'Shown while the video loads and when it cannot play.' }),
+    {
+      name: 'videoPortrait',
+      label: 'Video, portrait',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'video' } },
+      admin: { description: 'Same video cropped vertical, MP4, 540x960. Shown on phones; much lighter than the landscape one.' },
+    },
+    imageField({ name: 'poster', required: true, description: 'First frame of the video. Shown while the video loads and when it cannot play.' }),
     {
       type: 'row',
       fields: [

@@ -1,38 +1,34 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useMotionValueEvent, useScroll } from 'motion/react'
+import { useCallback, useRef, useState, type PointerEvent } from 'react'
 
+import { progressIndex } from '@/lib/ui/progressIndex'
 import type { Media } from '@/payload-types'
+
+const LIST_SCROLL_OFFSET = ['start 0.6', 'end 0.4'] as const
 
 export function useIncluded(items: { photo: Media | null }[]) {
   const count = items.length
-  const itemRefs = useRef<(HTMLLIElement | null)[]>([])
+  const listRef = useRef<HTMLUListElement>(null)
   const [scrolledIndex, setScrolledIndex] = useState(0)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const { scrollYProgress } = useScroll({ target: listRef, offset: [...LIST_SCROLL_OFFSET] })
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          const index = itemRefs.current.indexOf(entry.target as HTMLLIElement)
-          if (index >= 0) setScrolledIndex(index)
-        }
-      },
-      { rootMargin: '-45% 0px -45% 0px' },
-    )
-    itemRefs.current.slice(0, count).forEach((item) => item && observer.observe(item))
-    return () => observer.disconnect()
-  }, [count])
+  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
+    setScrolledIndex(progressIndex(progress, count))
+  })
 
-  const registerItem = useCallback(
-    (index: number) => (node: HTMLLIElement | null) => {
-      itemRefs.current[index] = node
+  const hoverItem = useCallback(
+    (index: number) => (event: PointerEvent<HTMLLIElement>) => {
+      if (event.pointerType === 'mouse') setHoveredIndex(index)
     },
     [],
   )
 
+  const clearHover = useCallback(() => setHoveredIndex(null), [])
+
   const activeIndex = hoveredIndex ?? scrolledIndex
   const activePhoto = items[activeIndex]?.photo ?? null
-  return { activeIndex, activePhoto, hoveredIndex, setHoveredIndex, registerItem }
+  return { listRef, activeIndex, activePhoto, hoveredIndex, hoverItem, clearHover }
 }

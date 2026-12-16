@@ -1,9 +1,21 @@
-import * as migration_20261215_150439_initial from './20261215_150439_initial';
+import * as migration_20261215_150439_initial from './20261215_150439_initial'
+import * as migration_20261216_083718_hero_video_portrait from './20261216_083718_hero_video_portrait'
+import * as migration_20261216_094325_area_map_circle from './20261216_094325_area_map_circle'
 
 export const migrations = [
   {
     up: migration_20261215_150439_initial.up,
     down: migration_20261215_150439_initial.down,
-    name: '20261215_150439_initial'
+    name: '20261215_150439_initial',
   },
-];
+  {
+    up: migration_20261216_083718_hero_video_portrait.up,
+    down: migration_20261216_083718_hero_video_portrait.down,
+    name: '20261216_083718_hero_video_portrait',
+  },
+  {
+    up: migration_20261216_094325_area_map_circle.up,
+    down: migration_20261216_094325_area_map_circle.down,
+    name: '20261216_094325_area_map_circle',
+  },
+]

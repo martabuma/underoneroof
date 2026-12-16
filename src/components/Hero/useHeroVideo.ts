@@ -3,6 +3,7 @@
 import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
+import { PORTRAIT_QUERY } from '@/lib/ui/breakpoints'
 import { prefersReducedData } from '@/lib/ui/connection'
 
 export function useHeroVideo() {
@@ -13,18 +14,24 @@ export function useHeroVideo() {
   useEffect(() => {
     const video = videoRef.current
     if (!video || reduceMotion !== false || prefersReducedData(window.navigator)) return
+    const orientation = window.matchMedia(PORTRAIT_QUERY)
     const onPlaying = () => setPlaying(true)
-    const start = () => {
+    const play = () => {
       video.muted = true
-      video.preload = 'auto'
       video.play().catch(() => undefined)
     }
+    const reselectSource = () => {
+      setPlaying(false)
+      video.load()
+      play()
+    }
     video.addEventListener('playing', onPlaying)
-    if (document.readyState === 'complete') start()
-    else window.addEventListener('load', start, { once: true })
+    orientation.addEventListener('change', reselectSource)
+    video.preload = 'auto'
+    play()
     return () => {
       video.removeEventListener('playing', onPlaying)
-      window.removeEventListener('load', start)
+      orientation.removeEventListener('change', reselectSource)
     }
   }, [reduceMotion])
 

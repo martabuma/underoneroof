@@ -1,3 +1,5 @@
+import { DEFAULT_AREA_RADIUS } from '@/lib/content/map'
+
 import { sectionHeading } from '../fields/sectionHeading'
 import { landingGlobal } from './landingGlobal'
 
@@ -7,11 +9,27 @@ export const Area = landingGlobal({
   fields: [
     sectionHeading(),
     {
-      name: 'mapQuery',
-      label: 'Map location',
-      type: 'text',
-      required: true,
-      admin: { description: 'Address or place name exactly as you would type it in Google Maps.' },
+      type: 'row',
+      fields: [
+        {
+          name: 'mapLatitude',
+          label: 'Circle center, latitude',
+          type: 'number',
+          required: true,
+          admin: {
+            description: 'Pick a point a few streets away from the villa, never the exact address.',
+          },
+        },
+        { name: 'mapLongitude', label: 'Circle center, longitude', type: 'number', required: true },
+        {
+          name: 'mapRadius',
+          label: 'Circle radius (meters)',
+          type: 'number',
+          min: 200,
+          max: 3000,
+          defaultValue: DEFAULT_AREA_RADIUS,
+        },
+      ],
     },
     {
       name: 'places',

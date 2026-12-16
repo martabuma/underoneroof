@@ -1,6 +1,7 @@
 export const SEED_MEDIA = {
-  heroVideo: { file: 'hero.mp4', alt: 'A walk through the Under One Roof coliving villa in Da Nang: garden, pool, rooms and rooftop' },
-  heroPoster: { file: 'hero-poster.jpg', alt: 'Under One Roof coliving villa in Da Nang, white facade with arched balconies' },
+  heroVideo: { file: 'hero-house.mp4', alt: 'Walk around the Under One Roof coliving villa in Da Nang: facade, gate, entrance, garden and pool' },
+  heroVideoPortrait: { file: 'hero-house-portrait.mp4', alt: 'Walk around the Under One Roof coliving villa in Da Nang, vertical version for phones' },
+  heroPoster: { file: 'hero-house-poster.jpg', alt: 'Street view of the Under One Roof coliving villa in Da Nang, white facade with arched wooden balconies' },
   villaAerial: { file: 'villa-aerial.jpg', alt: 'Aerial view of the Under One Roof coliving villa in Da Nang, Vietnam' },
   poolSunset: { file: 'pool-sunset.jpg', alt: 'Private pool of the coliving villa in Da Nang at sunset' },
   entrance: { file: 'entrance.jpg', alt: 'Entrance of the Under One Roof coliving villa in Da Nang' },
@@ -10,7 +11,6 @@ export const SEED_MEDIA = {
   kitchen: { file: 'kitchen.jpg', alt: 'Shared kitchen for remote workers at Under One Roof coliving, Da Nang' },
   diningRoom: { file: 'dining-room.jpg', alt: 'Dining room where housemates share dinner at Under One Roof coliving, Da Nang' },
   gamesRoom: { file: 'games-room.jpg', alt: 'Games room with a pool table at the coliving villa in Da Nang' },
-  rooftopCinema: { file: 'rooftop-cinema.jpg', alt: 'Rooftop cinema room for movie nights at Under One Roof coliving, Da Nang' },
   rooftopTerrace: { file: 'rooftop-terrace.jpg', alt: 'Coliving villa rooftop in Da Nang at sunset' },
   gardenPatio: { file: 'garden-patio.jpg', alt: 'Garden patio with a hanging chair at the coliving villa in Da Nang' },
   villaStreet: { file: 'villa-street.jpg', alt: 'Under One Roof coliving villa on a sunny street in Da Nang' },

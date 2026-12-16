@@ -38,7 +38,7 @@ const UTILITY_BASES: Record<string, string[]> = {
 
 const CUSTOM_GROUP_BASES: Record<string, string> = {};
 
-const STANDALONE_UTILITIES = new Set(["container-page", "scrollbar-none", "hero-window", "hero-window-clip", "font-display-soft"]);
+const STANDALONE_UTILITIES = new Set(["container-page", "scrollbar-none", "hero-scrim", "font-display-soft"]);
 
 const PROPERTY_BASES: Record<string, string> = {
   "font-size": "text-sm",

@@ -26,7 +26,7 @@ export function SectionHeading({
   return (
     <Reveal
       className={cn(
-        'flex max-w-3xl flex-col gap-6',
+        'flex max-w-3xl flex-col gap-heading',
         align === 'center' && 'mx-auto items-center text-center',
         className,
       )}
@@ -34,7 +34,7 @@ export function SectionHeading({
       {eyebrow ? <Eyebrow className={cn(align === 'center' && 'justify-center')}>{eyebrow}</Eyebrow> : null}
       <h2
         className={cn(
-          'font-display-soft text-display-lg text-balance',
+          'font-display-soft text-title text-balance',
           tone === 'dark' ? 'text-sea' : 'text-sand',
         )}
       >

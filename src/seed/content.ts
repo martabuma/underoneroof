@@ -36,8 +36,10 @@ export function landingGlobals(media: MediaIds): LandingSeed {
     hero: {
       title: 'Find your people,',
       titleSecondLine: 'under one roof.',
-      subtitle: 'A one-month pop-up home in Da Nang for remote workers who love to move. Your community is waiting!',
+      subtitle:
+        'A one-month pop-up home in Da Nang for remote workers who love to move. Your community is waiting!',
       video: media.heroVideo,
+      videoPortrait: media.heroVideoPortrait,
       poster: media.heroPoster,
       primaryCta: 'Save your spot',
       secondaryCta: 'See the villa',
@@ -58,7 +60,10 @@ export function landingGlobals(media: MediaIds): LandingSeed {
         { title: 'Small group', text: 'Seven people, so you actually get to know everyone.' },
         { title: 'No long commitment', text: 'One month in Da Nang, then keep travelling.' },
         { title: 'Ready when you arrive', text: 'Room, fast wifi, breakfast and people: all set.' },
-        { title: 'Someone on your side', text: 'A community manager lives in the house to help you settle in.' },
+        {
+          title: 'Someone on your side',
+          text: 'A community manager lives in the house to help you settle in.',
+        },
         {
           title: 'Better than a hostel, more social than an Airbnb',
           text: 'Your own space, with a community next door.',
@@ -72,10 +77,26 @@ export function landingGlobals(media: MediaIds): LandingSeed {
       },
       photo: media.diningArch,
       items: [
-        { title: 'Your room for one month', text: 'Private or shared, in a villa in Da Nang.', photo: media.roomWood },
-        { title: 'Bills included', text: 'Electricity and water, no surprises.', photo: media.roomBathtub },
-        { title: 'Wifi', text: 'Ready for calls, deadlines and deep work.', photo: media.diningArch },
-        { title: 'Cold breakfast', text: 'Every morning, ready when you wake up.', photo: media.kitchen },
+        {
+          title: 'Your room for one month',
+          text: 'Private or shared, in a villa in Da Nang.',
+          photo: media.roomWood,
+        },
+        {
+          title: 'Bills included',
+          text: 'Electricity and water, no surprises.',
+          photo: media.roomBathtub,
+        },
+        {
+          title: 'Wifi',
+          text: 'Ready for calls, deadlines and deep work.',
+          photo: media.diningArch,
+        },
+        {
+          title: 'Cold breakfast',
+          text: 'Every morning, ready when you wake up.',
+          photo: media.kitchen,
+        },
         {
           title: 'Weekly cleaning',
           text: 'House cleaning plus fresh sheets and towels once a week.',
@@ -98,7 +119,8 @@ export function landingGlobals(media: MediaIds): LandingSeed {
       heading: {
         eyebrow: 'The villa',
         title: 'The house we will *share*.',
-        intro: 'Arches, wood and light, a private pool, a games room and a rooftop made for sunsets.',
+        intro:
+          'Arches, wood and light, a private pool, a games room and a rooftop made for sunsets.',
       },
       spaces: [
         { title: 'The pool', photo: media.poolNight },
@@ -140,7 +162,13 @@ export function landingGlobals(media: MediaIds): LandingSeed {
           span: 1,
           tone: 'terracotta',
         },
-        { title: 'Family dinner', text: 'We cook and eat together at home.', startDay: 'thu', span: 1, tone: 'terracotta' },
+        {
+          title: 'Family dinner',
+          text: 'We cook and eat together at home.',
+          startDay: 'thu',
+          span: 1,
+          tone: 'terracotta',
+        },
         {
           title: 'Weekend trips',
           text: 'Day trips and getaways around Da Nang and Hoi An.',
@@ -168,8 +196,16 @@ export function landingGlobals(media: MediaIds): LandingSeed {
       afterTitle: 'Nothing is mandatory.',
       afterText: "Join what you like, skip what you don't.",
       photos: [
-        { photo: media.rooftopTerrace, time: 'Thursday, 19:30', caption: 'Family dinner on the rooftop.' },
-        { photo: media.rooftopCinema, time: 'Movie night', caption: 'Snacks, a good film and the sofa.' },
+        {
+          photo: media.rooftopTerrace,
+          time: 'Thursday, 19:30',
+          caption: 'Family dinner on the rooftop.',
+        },
+        {
+          photo: media.livingRoom,
+          time: 'Movie night',
+          caption: 'Snacks, a good film and the sofa.',
+        },
         { photo: media.gamesRoom, time: 'Any evening', caption: 'One more game before bed.' },
       ],
     },
@@ -181,7 +217,7 @@ export function landingGlobals(media: MediaIds): LandingSeed {
       bio: [
         "Hi, I'm Marta 👋",
         "I'm from Spain, and I've been living a nomadic life for about 10 years: always slow travel, never rushing. For the last two years, Southeast Asia has been home.",
-        'Somewhere along the way, I discovered what changed everything for me: community. The people who were there in the good moments, and in the not-so-good ones too. Finding my people made every place feel like home, and that\'s exactly what I want to create for you in Da Nang.',
+        "Somewhere along the way, I discovered what changed everything for me: community. The people who were there in the good moments, and in the not-so-good ones too. Finding my people made every place feel like home, and that's exactly what I want to create for you in Da Nang.",
         "By trade, I'm a project manager. But I wanted a real change, so I became community manager at Alt Ping River coliving in Chiang Mai. I loved it so much that I decided to build my own: Under One Roof.",
         "You'll usually find me cooking for too many people, playing pickleball, hunting for good food or in a long conversation that somehow lasts until midnight. I'm a big fan of the kind of laughs that leave you out of breath.",
         "I'll be living in the house with you, ready to help with anything: visas, motorbikes, the best local spots or just a chat.",
@@ -237,7 +273,9 @@ export function landingGlobals(media: MediaIds): LandingSeed {
         title: 'Where you will *live*.',
         intro: 'The exact address is shared once you book.',
       },
-      mapQuery: '16.022749,108.243279',
+      mapLatitude: 16.024,
+      mapLongitude: 108.2448,
+      mapRadius: 400,
       places: [
         { name: 'My Khe Beach', note: 'Swims, surf and sunrise' },
         { name: 'Han Market', note: 'Local food and souvenirs' },
@@ -310,7 +348,8 @@ export const SEED_FAQS: SeedData<Faq>[] = [
   },
   {
     question: 'Do I need a motorbike?',
-    answer: 'No, but it helps. Grab is cheap and easy. If you want to rent a motorbike, Marta will tell you where and how.',
+    answer:
+      'No, but it helps. Grab is cheap and easy. If you want to rent a motorbike, Marta will tell you where and how.',
   },
   {
     question: 'Is the Thursday family dinner included?',

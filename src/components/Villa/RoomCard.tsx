@@ -22,13 +22,19 @@ export function RoomCard({ room, currency, priceNote, reserveHref }: RoomCardPro
   const details = [
     room.bed ? { icon: BedDouble, label: room.bed } : null,
     room.bathroom ? { icon: Bath, label: room.bathroom } : null,
-    room.guests ? { icon: UsersRound, label: room.guests === 1 ? '1 guest' : `${room.guests} guests` } : null,
+    room.guests
+      ? { icon: UsersRound, label: room.guests === 1 ? '1 guest' : `${room.guests} guests` }
+      : null,
     room.sizeSqm ? { icon: Maximize2, label: `${room.sizeSqm} m²` } : null,
   ].filter((detail) => detail !== null)
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-card bg-white/70 shadow-soft ring-1 ring-sea/5">
       <div className="relative">
-        {photos.length > 0 ? <RoomGallery photos={photos} roomName={room.name} /> : <div className="aspect-[4/3] bg-sand-deep" />}
+        {photos.length > 0 ? (
+          <RoomGallery photos={photos} roomName={room.name} />
+        ) : (
+          <div className="aspect-[4/3] bg-sand-deep" />
+        )}
         <span
           className={cn(
             'absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase backdrop-blur-md',

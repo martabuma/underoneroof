@@ -14,7 +14,7 @@ export function WhyDaNang({ content }: WhyDaNangProps) {
       <div aria-hidden className="pointer-events-none absolute -bottom-48 -left-40 size-[40rem] rounded-full bg-gold/15 blur-3xl" />
       <div className="container-page relative">
         <SectionHeading tone="light" {...content.heading} />
-        <ol className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        <ol className="mt-content grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map((reason, index) => {
             const photo = asMedia(reason.photo)
             return (

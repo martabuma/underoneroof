@@ -465,11 +465,15 @@ export interface Hero {
   titleSecondLine?: string | null;
   subtitle?: string | null;
   /**
-   * Short loop without sound, 15 to 30 seconds, MP4.
+   * Loop without sound, MP4, 1920x1080. Shown on computers and landscape screens.
    */
   video?: (number | null) | Media;
   /**
-   * Shown while the video loads and when it cannot play.
+   * Same video cropped vertical, MP4, 540x960. Shown on phones; much lighter than the landscape one.
+   */
+  videoPortrait?: (number | null) | Media;
+  /**
+   * First frame of the video. Shown while the video loads and when it cannot play.
    */
   poster: number | Media;
   primaryCta?: string | null;
@@ -760,9 +764,11 @@ export interface Area {
     intro?: string | null;
   };
   /**
-   * Address or place name exactly as you would type it in Google Maps.
+   * Pick a point a few streets away from the villa, never the exact address.
    */
-  mapQuery: string;
+  mapLatitude: number;
+  mapLongitude: number;
+  mapRadius?: number | null;
   places?:
     | {
         name: string;
@@ -852,6 +858,7 @@ export interface HeroSelect<T extends boolean = true> {
   titleSecondLine?: T;
   subtitle?: T;
   video?: T;
+  videoPortrait?: T;
   poster?: T;
   primaryCta?: T;
   secondaryCta?: T;
@@ -1050,7 +1057,9 @@ export interface AreaSelect<T extends boolean = true> {
         lead?: T;
         intro?: T;
       };
-  mapQuery?: T;
+  mapLatitude?: T;
+  mapLongitude?: T;
+  mapRadius?: T;
   places?:
     | T
     | {
