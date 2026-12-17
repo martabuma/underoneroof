@@ -1,9 +1,10 @@
-import { Bath, BedDouble, Maximize2, UsersRound } from 'lucide-react'
+import { Bath, BedDouble, Maximize2, User } from 'lucide-react'
 
 import { WhatsappIcon } from '@/components/ui/BrandIcons'
 import { Button } from '@/components/ui/button'
 import { formatPrice } from '@/lib/content/format'
-import { EARLY_BIRD_LABEL, type RoomPrice } from '@/lib/content/pricing'
+import { guestIconCount, guestsLabel } from '@/lib/content/guests'
+import { EARLY_BIRD_LABEL, PRICE_BASIS, type RoomPrice } from '@/lib/content/pricing'
 import { asMediaList } from '@/lib/content/media'
 import { cn } from '@/lib/utils'
 import type { Room } from '@/payload-types'
@@ -30,12 +31,12 @@ export function RoomCard({
   const photos = asMediaList(room.photos)
   const reserved = room.status === 'reserved'
   const details = [
-    room.bed ? { icon: BedDouble, label: room.bed } : null,
-    room.bathroom ? { icon: Bath, label: room.bathroom } : null,
     room.guests
-      ? { icon: UsersRound, label: room.guests === 1 ? '1 guest' : `${room.guests} guests` }
+      ? { icon: User, label: guestsLabel(room.guests), icons: guestIconCount(room.guests) }
       : null,
-    room.sizeSqm ? { icon: Maximize2, label: `${room.sizeSqm} m²` } : null,
+    room.bed ? { icon: BedDouble, label: room.bed, icons: 1 } : null,
+    room.bathroom ? { icon: Bath, label: room.bathroom, icons: 1 } : null,
+    room.sizeSqm ? { icon: Maximize2, label: `${room.sizeSqm} m²`, icons: 1 } : null,
   ].filter((detail) => detail !== null)
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-card bg-white/70 shadow-soft ring-1 ring-sea/5">
@@ -63,7 +64,15 @@ export function RoomCard({
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-muted">
             {details.map((detail) => (
               <li key={detail.label} className="flex items-center gap-2">
-                <detail.icon className="size-4 text-gold" strokeWidth={1.6} />
+                <span className="flex" aria-hidden="true">
+                  {Array.from({ length: detail.icons }, (_, icon) => (
+                    <detail.icon
+                      key={icon}
+                      className="-mr-1 size-4 text-gold last:mr-0"
+                      strokeWidth={1.6}
+                    />
+                  ))}
+                </span>
                 {detail.label}
               </li>
             ))}
@@ -84,7 +93,10 @@ export function RoomCard({
                 <span className="font-display-soft text-[1.75rem] leading-none text-sea">
                   {formatPrice(price.amount, currency)}
                 </span>
-                <span className="mt-1.5 text-xs text-ink-faint">{priceNote || 'per month'}</span>
+                <span className="mt-1.5 text-xs text-ink-faint">{PRICE_BASIS}</span>
+                {priceNote ? (
+                  <span className="mt-0.5 text-xs text-ink-faint">{priceNote}</span>
+                ) : null}
               </>
             ) : (
               <span className="font-display-soft text-xl text-sea">Ask for the price</span>

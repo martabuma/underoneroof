@@ -24,7 +24,10 @@ export const Villa = landingGlobal({
     {
       name: 'priceNote',
       type: 'text',
-      admin: { description: 'Shown under every price, for example "per month, bills included".' },
+      admin: {
+        description:
+          'Extra line under every price, which already says "per person / month". For example "Bills included".',
+      },
     },
     {
       type: 'row',

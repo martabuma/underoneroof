@@ -1,4 +1,5 @@
 export const EARLY_BIRD_LABEL = 'Early bird'
+export const PRICE_BASIS = 'per person / month'
 export const EARLY_BIRD_ROOMS_TOKEN = '{rooms}'
 export const EARLY_BIRD_NOTE = `Early bird prices for the first ${EARLY_BIRD_ROOMS_TOKEN} rooms booked, whichever they are.`
 

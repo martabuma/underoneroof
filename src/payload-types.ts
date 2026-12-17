@@ -169,16 +169,16 @@ export interface Room {
    */
   bathroom?: string | null;
   /**
-   * People who can stay in this room.
+   * People who stay in this room. The site shows one person icon each.
    */
   guests?: number | null;
   sizeSqm?: number | null;
   /**
-   * Price for the whole month. Leave empty to show "Ask for price".
+   * Price per person for the whole month. Leave empty to show "Ask for price".
    */
   price?: number | null;
   /**
-   * Lower price for the first bookings (set how many in "4. The villa"). The regular price shows crossed out next to it. Leave empty for no early bird.
+   * Lower price per person for the first bookings (set how many in "4. The villa"). The regular price shows crossed out next to it. Leave empty for no early bird.
    */
   earlyBirdPrice?: number | null;
   status: 'available' | 'reserved';
@@ -616,7 +616,7 @@ export interface Villa {
     | null;
   roomsTitle?: string | null;
   /**
-   * Shown under every price, for example "per month, bills included".
+   * Extra line under every price, which already says "per person / month". For example "Bills included".
    */
   priceNote?: string | null;
   /**

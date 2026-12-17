@@ -51,7 +51,9 @@ export const Rooms: CollectionConfig = {
           name: 'guests',
           type: 'number',
           min: 1,
-          admin: { description: 'People who can stay in this room.' },
+          admin: {
+            description: 'People who stay in this room. The site shows one person icon each.',
+          },
         },
         { name: 'sizeSqm', label: 'Size (m²)', type: 'number', min: 1 },
       ],
@@ -64,7 +66,10 @@ export const Rooms: CollectionConfig = {
           type: 'number',
           min: 0,
           validate: wholeNumber,
-          admin: { description: 'Price for the whole month. Leave empty to show "Ask for price".' },
+          admin: {
+            description:
+              'Price per person for the whole month. Leave empty to show "Ask for price".',
+          },
         },
         {
           name: 'earlyBirdPrice',
@@ -73,7 +78,7 @@ export const Rooms: CollectionConfig = {
           validate: wholeNumber,
           admin: {
             description:
-              'Lower price for the first bookings (set how many in "4. The villa"). The regular price shows crossed out next to it. Leave empty for no early bird.',
+              'Lower price per person for the first bookings (set how many in "4. The villa"). The regular price shows crossed out next to it. Leave empty for no early bird.',
           },
         },
         {
