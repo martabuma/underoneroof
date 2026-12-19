@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { test } from 'node:test'
+import { test, type TestContext } from 'node:test'
 import type { Payload } from 'payload'
 
 import { syncHeroVideos } from '@/lib/heroVideos/deploy'
@@ -79,22 +79,63 @@ test('only complete files from Blob become content-addressed assets', async (t) 
   await assert.rejects(copyVideo(video, dir), /Incomplete/)
 })
 
-test('only production requests a deployment and the next check retries failures', async (t) => {
-  const payload = { findGlobal: async () => hero } as unknown as Payload
+function productionHook(t: TestContext) {
   const env = { ...process.env }
   t.after(() => {
     process.env = env
   })
+  process.env.VERCEL_ENV = 'production'
+  process.env.HERO_VIDEO_DEPLOY_HOOK_URL =
+    'https://api.vercel.com/v1/integrations/deploy/prj_test/mock'
+}
+
+test('a recovered version check refreshes cached fallback HTML without a build', async (t) => {
+  productionHook(t)
+  const edited = { ...hero, video: { ...video, updatedAt: '2026-12-16' } }
+  const payload = { findGlobal: async () => edited } as unknown as Payload
+  let status = 503
+  const requests = t.mock.method(
+    globalThis,
+    'fetch',
+    async (_url: string, options: RequestInit) => {
+      assert.equal(options.method, 'HEAD')
+      return new Response(null, { status, headers: { etag: copy.etag } })
+    },
+  )
+  assert.equal(
+    (await resolveHeroVideos(edited, [copy])).hero.video?.url,
+    video.url + '?v=2026-12-16',
+  )
+  status = 200
+  assert.equal(await syncHeroVideos(payload, undefined, [copy]), 'refresh')
+  assert.equal((await resolveHeroVideos(edited, [copy])).hero.video?.url, copy.path)
+  assert.equal(requests.mock.callCount(), 3)
+})
+
+test('changing the old file after switching videos does not request a second build', async (t) => {
+  productionHook(t)
+  const next = { ...hero, video: { ...video, id: 2 } }
+  const payload = { findGlobal: async () => next } as unknown as Payload
+  const post = t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({ job: { id: 'test' } }),
+  )
+  assert.equal(await syncHeroVideos(payload, undefined, [copy]), 'requested')
+  assert.equal(await syncHeroVideos(payload, video.id, [copy]), 'unrelated')
+  assert.equal(post.mock.callCount(), 1)
+})
+
+test('only production requests a deployment and the next check retries failures', async (t) => {
+  productionHook(t)
+  const payload = { findGlobal: async () => hero } as unknown as Payload
   let status = 503
   const post = t.mock.method(globalThis, 'fetch', async (_url: string, options: RequestInit) => {
     assert.equal(options.method, 'POST')
     return Response.json({ job: { id: 'test' } }, { status })
   })
-  process.env.VERCEL_ENV = 'production'
+  const hook = process.env.HERO_VIDEO_DEPLOY_HOOK_URL
   delete process.env.HERO_VIDEO_DEPLOY_HOOK_URL
   assert.equal(await syncHeroVideos(payload), 'disabled')
-  process.env.HERO_VIDEO_DEPLOY_HOOK_URL =
-    'https://api.vercel.com/v1/integrations/deploy/prj_test/mock'
+  process.env.HERO_VIDEO_DEPLOY_HOOK_URL = hook
   process.env.VERCEL_ENV = 'preview'
   assert.equal(await syncHeroVideos(payload), 'disabled')
   process.env.VERCEL_ENV = 'production'

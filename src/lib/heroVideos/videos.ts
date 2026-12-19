@@ -18,6 +18,10 @@ function mediaId(value: Hero['video']) {
   return typeof value === 'number' ? value : value?.id
 }
 
+export function isSelectedVideo(hero: Selection, id: number) {
+  return mediaId(hero.video) === id || mediaId(hero.videoPortrait) === id
+}
+
 export function selectionChanged(previous: Selection | undefined, next: Selection) {
   return (
     mediaId(previous?.video) !== mediaId(next.video) ||
@@ -81,5 +85,8 @@ export async function resolveHeroVideos(hero: Hero, copies = deployed) {
   return {
     hero: { ...hero, video: resolve(hero.video), videoPortrait: resolve(hero.videoPortrait) },
     needsBuild: matches.length !== copies.length || matches.includes(null),
+    matchedByEtag: matches.some(
+      (copy, index) => copy && copy.updatedAt !== videos[index].updatedAt,
+    ),
   }
 }

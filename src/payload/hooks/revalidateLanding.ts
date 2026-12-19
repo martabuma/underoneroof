@@ -3,12 +3,13 @@ import { after } from 'next/server'
 import type {
   CollectionAfterChangeHook,
   CollectionAfterDeleteHook,
+  CollectionBeforeDeleteHook,
   GlobalAfterChangeHook,
   PayloadRequest,
 } from 'payload'
 
 import { deployHook, syncHeroVideos } from '@/lib/heroVideos/deploy'
-import { hasDeployedCopy, selectionChanged } from '@/lib/heroVideos/videos'
+import { hasDeployedCopy, isSelectedVideo, selectionChanged } from '@/lib/heroVideos/videos'
 
 const LANDING_PATH = '/'
 
@@ -17,8 +18,12 @@ function revalidate(context: Record<string, unknown>) {
   revalidatePath(LANDING_PATH)
 }
 
+function canSync(req: PayloadRequest) {
+  return !req.context.disableRevalidate && Boolean(req.user && deployHook())
+}
+
 function scheduleVideoSync(req: PayloadRequest, changedMediaId?: number) {
-  if (req.context.disableRevalidate || !req.user || !deployHook()) return
+  if (!canSync(req)) return
   const { payload } = req
   after(async () => {
     try {
@@ -49,13 +54,15 @@ export const revalidateLandingAfterChange: CollectionAfterChangeHook = ({
   return doc
 }
 
-export const revalidateLandingAfterDelete: CollectionAfterDeleteHook = ({
-  collection,
-  doc,
-  req,
-}) => {
+export const syncHeroBeforeMediaDelete: CollectionBeforeDeleteHook = async ({ id, req }) => {
+  const mediaId = Number(id)
+  if (!hasDeployedCopy(mediaId) || !canSync(req)) return
+  const hero = await req.payload.findGlobal({ slug: 'hero', depth: 0, req })
+  if (isSelectedVideo(hero, mediaId)) scheduleVideoSync(req)
+}
+
+export const revalidateLandingAfterDelete: CollectionAfterDeleteHook = ({ doc, req }) => {
   revalidate(req.context)
-  if (collection.slug === 'media' && hasDeployedCopy(doc.id)) scheduleVideoSync(req, doc.id)
   return doc
 }
 

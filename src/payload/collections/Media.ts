@@ -1,7 +1,11 @@
 import type { CollectionConfig } from 'payload'
 
 import { anyone, authenticated } from '../access'
-import { revalidateLandingAfterChange, revalidateLandingAfterDelete } from '../hooks/revalidateLanding'
+import {
+  revalidateLandingAfterChange,
+  revalidateLandingAfterDelete,
+  syncHeroBeforeMediaDelete,
+} from '../hooks/revalidateLanding'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -18,6 +22,7 @@ export const Media: CollectionConfig = {
   },
   hooks: {
     afterChange: [revalidateLandingAfterChange],
+    beforeDelete: [syncHeroBeforeMediaDelete],
     afterDelete: [revalidateLandingAfterDelete],
   },
   fields: [
