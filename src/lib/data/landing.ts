@@ -2,6 +2,8 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
+import { resolveHeroVideos } from '@/lib/heroVideos/videos'
+
 async function loadLanding() {
   const payload = await getPayload({ config })
   const global = <T extends Parameters<typeof payload.findGlobal>[0]['slug']>(slug: T) =>
@@ -24,7 +26,7 @@ async function loadLanding() {
     ])
 
   return {
-    hero,
+    hero: (await resolveHeroVideos(hero)).hero,
     about,
     included,
     villa,

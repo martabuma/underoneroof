@@ -29,9 +29,13 @@ export function HeroVideo({ video, videoPortrait, poster }: HeroVideoProps) {
           aria-hidden
         >
           {videoPortrait?.url ? (
-            <source src={videoPortrait.url} type="video/mp4" media={PORTRAIT_QUERY} />
+            <source
+              src={videoPortrait.url}
+              type={videoPortrait.mimeType ?? 'video/mp4'}
+              media={PORTRAIT_QUERY}
+            />
           ) : null}
-          <source src={video.url} type="video/mp4" />
+          <source src={video.url} type={video.mimeType ?? 'video/mp4'} />
         </video>
       ) : null}
     </>

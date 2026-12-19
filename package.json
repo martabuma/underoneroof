@@ -15,6 +15,7 @@
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts",
     "db:up": "docker compose up -d",
+    "test:videos": "tsx --test tests/heroVideos.test.ts",
     "test:e2e": "playwright test",
     "check:tokens": "tsx scripts/checkTwMergeTokens.ts"
   },
