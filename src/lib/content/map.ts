@@ -13,8 +13,28 @@ const EARTH_RADIUS_METERS = 6_371_000
 const CIRCLE_STEPS = 64
 const GOOGLE_MAPS_ZOOM = 16
 
-export const MY_MAPS_EMBED_URL =
+const MY_MAPS_EMBED_URL =
   'https://www.google.com/maps/d/embed?mid=1s5ByJXLNdjd3S3EG40YgNi75s2F7Pw8&z=14'
+
+const MAP_LANGUAGES = new Set(
+  (
+    'af am ar az be bg bn bs ca cs da de el en es et eu fa fi fil fr gl gu hi hr hu hy id is it iw ' +
+    'ja ka kk km kn ko ky lo lt lv mk ml mn mr ms my ne nl no pa pl pt ro ru si sk sl sq sr sv sw ' +
+    'ta te th tr uk ur uz vi zu'
+  ).split(' '),
+)
+
+function mapLanguage(locale: string): string {
+  const [language] = locale.toLowerCase().split('-')
+  if (language === 'zh') return /^zh-(hant|tw|hk|mo)/i.test(locale) ? 'zh-TW' : 'zh-CN'
+  if (language === 'he') return 'iw'
+  if (language === 'nb' || language === 'nn') return 'no'
+  return MAP_LANGUAGES.has(language) ? language : 'en'
+}
+
+export function myMapsEmbedUrl(locale = 'en'): string {
+  return `${MY_MAPS_EMBED_URL}&hl=${mapLanguage(locale)}`
+}
 
 function offsetPoint(center: GeoPoint, distance: number, bearing: number): LngLat {
   const angular = distance / EARTH_RADIUS_METERS
