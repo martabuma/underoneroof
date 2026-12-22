@@ -40,7 +40,7 @@ export const Villa = landingGlobal({
           defaultValue: 3,
           admin: {
             description:
-              'Early bird prices show until this many rooms are reserved. 0 turns the early bird off.',
+              'Early bird ends when this many rooms are Booked or have 1 bed left. Set 0 to turn it off.',
           },
         },
         {

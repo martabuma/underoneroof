@@ -6,10 +6,17 @@ import { formatPrice } from '@/lib/content/format'
 import { guestIconCount, guestsLabel } from '@/lib/content/guests'
 import { EARLY_BIRD_LABEL, PRICE_BASIS, type RoomPrice } from '@/lib/content/pricing'
 import { asMediaList } from '@/lib/content/media'
+import { ROOM_STATUS } from '@/lib/content/roomStatus'
 import { cn } from '@/lib/utils'
 import type { Room } from '@/payload-types'
 
 import { RoomGallery } from './RoomGallery'
+
+const badgeStyles = {
+  available: 'bg-sand/90 text-sea backdrop-blur-md',
+  reserved: 'bg-sea text-white',
+  one_bed_left: 'bg-sun text-sea',
+} satisfies Record<Room['status'], string>
 
 type RoomCardProps = {
   room: Room
@@ -29,7 +36,7 @@ export function RoomCard({
   reserveHref,
 }: RoomCardProps) {
   const photos = asMediaList(room.photos)
-  const reserved = room.status === 'reserved'
+  const status = ROOM_STATUS[room.status]
   const details = [
     room.guests
       ? { icon: User, label: guestsLabel(room.guests), icons: guestIconCount(room.guests) }
@@ -48,11 +55,11 @@ export function RoomCard({
         )}
         <span
           className={cn(
-            'absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase backdrop-blur-md',
-            reserved ? 'bg-sea/80 text-sand' : 'bg-sand/90 text-sea',
+            'pointer-events-none absolute top-4 left-4 rounded-full px-3 py-1 text-xs font-semibold tracking-wide uppercase',
+            badgeStyles[room.status],
           )}
         >
-          {reserved ? 'Reserved' : 'Available'}
+          {status.label}
         </span>
       </div>
       <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
@@ -102,9 +109,9 @@ export function RoomCard({
               <span className="font-display-soft text-xl text-sea">Ask for the price</span>
             )}
           </div>
-          {reserved ? (
+          {!status.canBook ? (
             <Button size="sm" variant="outline" disabled>
-              Reserved
+              {status.label}
             </Button>
           ) : reserveHref ? (
             <Button asChild size="sm">

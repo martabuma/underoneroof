@@ -1,3 +1,5 @@
+import { ROOM_STATUS, type RoomStatus } from './roomStatus'
+
 export const EARLY_BIRD_LABEL = 'Early bird'
 export const PRICE_BASIS = 'per person / month'
 export const EARLY_BIRD_ROOMS_TOKEN = '{rooms}'
@@ -6,7 +8,7 @@ export const EARLY_BIRD_NOTE = `Early bird prices for the first ${EARLY_BIRD_ROO
 type PricedRoom = {
   price?: number | null
   earlyBirdPrice?: number | null
-  status?: string | null
+  status: RoomStatus
 }
 
 export type RoomPrice = { amount: number; regular: number | null }
@@ -16,13 +18,13 @@ export function earlyBirdOpen(
   earlyBirdRooms: number | null | undefined,
 ): boolean {
   if (!earlyBirdRooms || earlyBirdRooms <= 0) return false
-  return rooms.filter((room) => room.status === 'reserved').length < earlyBirdRooms
+  return rooms.filter((room) => ROOM_STATUS[room.status].countsForEarlyBird).length < earlyBirdRooms
 }
 
 export function roomPrice(room: PricedRoom, earlyBird: boolean): RoomPrice | null {
   if (typeof room.price !== 'number') return null
   const early = room.earlyBirdPrice
-  const offered = earlyBird && room.status !== 'reserved'
+  const offered = earlyBird && ROOM_STATUS[room.status].canBook
   if (
     offered &&
     typeof early === 'number' &&

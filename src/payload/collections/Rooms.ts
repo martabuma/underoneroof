@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { ROOM_STATUS_OPTIONS } from '../../lib/content/roomStatus'
 import { anyone, authenticated } from '../access'
 import { wholeNumber } from '../fields/wholeNumber'
 import {
@@ -86,10 +87,7 @@ export const Rooms: CollectionConfig = {
           type: 'select',
           required: true,
           defaultValue: 'available',
-          options: [
-            { label: 'Available', value: 'available' },
-            { label: 'Reserved', value: 'reserved' },
-          ],
+          options: ROOM_STATUS_OPTIONS,
         },
       ],
     },

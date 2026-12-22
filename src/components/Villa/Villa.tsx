@@ -2,6 +2,7 @@ import { Reveal } from '@/components/ui/Reveal'
 import { SectionHeading } from '@/components/ui/SectionHeading'
 import { type ContactLinks, roomWhatsappHref } from '@/lib/content/contact'
 import { earlyBirdNote, earlyBirdOpen, roomPrice } from '@/lib/content/pricing'
+import { ROOM_STATUS } from '@/lib/content/roomStatus'
 import type { Room, SiteSetting, Villa as VillaContent } from '@/payload-types'
 
 import { JoinSteps } from './JoinSteps'
@@ -33,8 +34,8 @@ export function Villa({ villa, rooms, settings, contact }: VillaProps) {
                 {villa.roomsTitle || 'Pick your room'}
               </h3>
               <p className="text-sm text-ink-muted">
-                {rooms.filter((room) => room.status !== 'reserved').length} of {rooms.length} rooms
-                available
+                {rooms.filter((room) => ROOM_STATUS[room.status].canBook).length} of {rooms.length}{' '}
+                rooms available
               </p>
             </Reveal>
             {note ? (

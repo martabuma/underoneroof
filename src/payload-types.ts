@@ -181,7 +181,7 @@ export interface Room {
    * Lower price per person for the first bookings (set how many in "4. The villa"). The regular price shows crossed out next to it. Leave empty for no early bird.
    */
   earlyBirdPrice?: number | null;
-  status: 'available' | 'reserved';
+  status: 'available' | 'reserved' | 'one_bed_left';
   /**
    * The first photo is the cover. Drag to reorder.
    */
@@ -620,7 +620,7 @@ export interface Villa {
    */
   priceNote?: string | null;
   /**
-   * Early bird prices show until this many rooms are reserved. 0 turns the early bird off.
+   * Early bird ends when this many rooms are Booked or have 1 bed left. Set 0 to turn it off.
    */
   earlyBirdRooms?: number | null;
   /**
