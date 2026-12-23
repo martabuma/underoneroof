@@ -14,6 +14,7 @@ import { Week } from '@/components/Week/Week'
 import { WhyDaNang } from '@/components/WhyDaNang/WhyDaNang'
 import { contactLinks } from '@/lib/content/contact'
 import { popUpFacts } from '@/lib/content/facts'
+import { landingJsonLd } from '@/lib/content/metadata'
 import { getLanding } from '@/lib/data/landing'
 import { asMedia } from '@/lib/content/media'
 
@@ -23,6 +24,7 @@ export default async function HomePage() {
   const facts = popUpFacts(landing.settings)
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: landingJsonLd(landing) }} />
       <ColorWash />
       <InPageLinks />
       <SiteHeader
