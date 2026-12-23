@@ -16,6 +16,7 @@ const LANDING_PATH = '/'
 function revalidate(context: Record<string, unknown>) {
   if (context.disableRevalidate) return
   revalidatePath(LANDING_PATH)
+  revalidatePath('/llms.txt')
 }
 
 function canSync(req: PayloadRequest) {
