@@ -17,6 +17,8 @@ function revalidate(context: Record<string, unknown>) {
   if (context.disableRevalidate) return
   revalidatePath(LANDING_PATH)
   revalidatePath('/llms.txt')
+  revalidatePath('/journal')
+  revalidatePath('/sitemap.xml')
 }
 
 function canSync(req: PayloadRequest) {

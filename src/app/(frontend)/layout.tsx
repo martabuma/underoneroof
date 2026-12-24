@@ -1,10 +1,8 @@
-import type { Metadata, Viewport } from 'next'
+import type { Viewport } from 'next'
 import { Figtree, Literata } from 'next/font/google'
 import type { ReactNode } from 'react'
 
 import { MotionProvider } from '@/components/ui/MotionProvider'
-import { siteMetadata } from '@/lib/content/metadata'
-import { getLanding } from '@/lib/data/landing'
 import { HERO_FIELD } from '@/lib/featureFlags'
 
 import './globals.css'
@@ -22,11 +20,6 @@ const figtree = Figtree({
   variable: '--font-figtree',
   display: 'swap',
 })
-
-export async function generateMetadata(): Promise<Metadata> {
-  const { settings, hero } = await getLanding()
-  return siteMetadata(settings, hero)
-}
 
 export const viewport: Viewport = {
   themeColor: '#faf5eb',

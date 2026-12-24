@@ -5,6 +5,7 @@ import * as migration_20261216_125153_early_bird from './20261216_125153_early_b
 import * as migration_20261216_135129_about_heading_intro from './20261216_135129_about_heading_intro'
 import * as migration_20261216_141238_early_bird_note from './20261216_141238_early_bird_note'
 import * as migration_20261222_055351_room_status from './20261222_055351_room_status'
+import * as migration_20261223_143157_nomad_journal from './20261223_143157_nomad_journal'
 
 export const migrations = [
   {
@@ -41,5 +42,10 @@ export const migrations = [
     up: migration_20261222_055351_room_status.up,
     down: migration_20261222_055351_room_status.down,
     name: '20261222_055351_room_status',
+  },
+  {
+    up: migration_20261223_143157_nomad_journal.up,
+    down: migration_20261223_143157_nomad_journal.down,
+    name: '20261223_143157_nomad_journal',
   },
 ]

@@ -6,6 +6,7 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { Articles } from './payload/collections/Articles'
 import { Faqs } from './payload/collections/Faqs'
 import { Media } from './payload/collections/Media'
 import { Rooms } from './payload/collections/Rooms'
@@ -35,7 +36,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Rooms, Faqs, Media, Users],
+  collections: [Articles, Rooms, Faqs, Media, Users],
   globals: [Hero, About, Included, Villa, Week, CommunityManager, WhyDaNang, Area, Closing, SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

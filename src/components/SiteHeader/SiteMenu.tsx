@@ -14,10 +14,12 @@ import { BLOCK_STAGGER, MENU_BLOCKS_DELAY, MENU_FOOTER_DELAY, POP_SPRING } from 
 import { cn } from '@/lib/utils'
 import type { Media } from '@/payload-types'
 
-import { NAV_LINKS } from './navLinks'
+import type { NavLink } from './navLinks'
 import { useSiteMenu } from './useSiteMenu'
 
 type SiteMenuProps = {
+  homeHref: string
+  links: readonly NavLink[]
   joinHref: string
   joinLabel: string
   facts: string[]
@@ -29,6 +31,8 @@ type SiteMenuProps = {
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const
 
 export function SiteMenu({
+  homeHref,
+  links,
   joinHref,
   joinLabel,
   facts,
@@ -66,9 +70,9 @@ export function SiteMenu({
             )}
           >
             <a
-              href="#top"
+              href={homeHref}
               onClick={goTo}
-              aria-label="Under One Roof, back to top"
+              aria-label={homeHref === '/' ? 'Under One Roof home' : 'Under One Roof, back to top'}
               className="text-[1.0625rem] sm:text-xl"
             >
               <Logo lockup="two-line" />
@@ -90,13 +94,13 @@ export function SiteMenu({
               className="flex flex-1 flex-col wide:col-span-7 wide:flex-none"
             >
               <ul className="grid max-h-[32.5rem] flex-1 grid-cols-2 grid-rows-[1.25fr_1fr_1fr] gap-3 wide:max-h-none wide:min-h-[min(35rem,calc(100dvh-9rem))] wide:flex-none">
-                {NAV_LINKS.map((link, index) => (
+                {links.map((link, index) => (
                   <motion.li
                     key={link.href}
                     initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ ...POP_SPRING, delay: MENU_BLOCKS_DELAY + index * BLOCK_STAGGER }}
-                    className={cn('@container', index === 0 && 'col-span-2')}
+                    className={cn('@container', index === 0 && links.length % 2 === 1 && 'col-span-2')}
                   >
                     <a
                       href={link.href}
@@ -104,7 +108,7 @@ export function SiteMenu({
                       className={cn(
                         colorBlockVariants({ tone: link.tone }),
                         'flex h-full min-h-22 flex-col justify-end gap-2 p-4 font-display font-bold text-balance transition-transform duration-200 ease-rise hover:-translate-y-1 active:scale-[0.97] short:min-h-18 short:gap-1 short:p-3.5',
-                        index === 0 ? 'text-item' : 'text-block',
+                        index === 0 && links.length % 2 === 1 ? 'text-item' : 'text-block',
                       )}
                     >
                       {link.showsHost && hostPhoto ? (

@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
 
-import { siteUrl } from '@/lib/content/metadata'
+import { journalSitemap } from '@/lib/content/journal'
+import { getArticles } from '@/lib/data/articles'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: siteUrl }]
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return journalSitemap(await getArticles())
 }

@@ -62,6 +62,7 @@ test.describe('Google My Maps language', () => {
     const area = page.locator('#area')
     const frame = area.locator('iframe')
     await expect(frame).toHaveAttribute('src', /[?&]hl=es(&|$)/)
+    await expect(frame.contentFrame().getByText('Map', { exact: true })).toBeVisible()
     const loads: string[] = []
     page.on('request', (request) => {
       if (request.url().startsWith('https://www.google.com/maps/d/embed')) loads.push(request.url())

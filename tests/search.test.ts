@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 
 import robots from '../src/app/robots'
-import sitemap from '../src/app/sitemap'
+import { journalSitemap } from '../src/lib/content/journal'
 import { landingJsonLd, siteMetadata, siteUrl } from '../src/lib/content/metadata'
 import { landingSummary } from '../src/lib/content/summary'
 
@@ -10,12 +10,12 @@ const settings = { id: 1, currency: 'USD' as const, seo: { title: 'Villa', descr
 const hero = { id: 1, title: 'Welcome', poster: 1, video: null, videoPortrait: null, subtitle: 'One month' }
 const faq = { id: 1, createdAt: '', updatedAt: '', question: 'When?', answer: 'February </script> & March' }
 
-test('only the canonical landing page appears in the advertised sitemap', () => {
+test('with no articles only the canonical landing page appears in the advertised sitemap', () => {
   const metadata = siteMetadata(settings, hero)
   assert.equal(metadata.alternates?.canonical, siteUrl)
   assert.equal(metadata.openGraph?.url, siteUrl)
   assert.equal(robots().sitemap, new URL('sitemap.xml', siteUrl).href)
-  assert.deepEqual(sitemap(), [{ url: siteUrl }])
+  assert.deepEqual(journalSitemap([]), [{ url: siteUrl }])
 })
 
 test('structured answers preserve CMS text without closing the script', () => {

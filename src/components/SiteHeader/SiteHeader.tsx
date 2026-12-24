@@ -6,11 +6,13 @@ import type { ContactLinks } from '@/lib/content/contact'
 import { cn } from '@/lib/utils'
 import type { Media } from '@/payload-types'
 
-import { NAV_LINKS } from './navLinks'
+import { navigation } from './navLinks'
 import { SiteMenu } from './SiteMenu'
 import { useSiteHeader } from './useSiteHeader'
 
 type SiteHeaderProps = {
+  onHome?: boolean
+  hasJournal: boolean
   joinHref: string
   joinLabel: string
   facts: string[]
@@ -18,8 +20,10 @@ type SiteHeaderProps = {
   hostPhoto: Media | null
 }
 
-export function SiteHeader({ joinHref, joinLabel, facts, contact, hostPhoto }: SiteHeaderProps) {
+export function SiteHeader({ joinHref, joinLabel, facts, contact, hostPhoto, hasJournal, onHome = true }: SiteHeaderProps) {
   const { scrolled, hidden, headerRef } = useSiteHeader()
+  const links = navigation(hasJournal, onHome)
+  const homeHref = onHome ? '#top' : '/'
   const external = joinHref.startsWith('http')
   return (
     <header
@@ -31,11 +35,11 @@ export function SiteHeader({ joinHref, joinLabel, facts, contact, hostPhoto }: S
       )}
     >
       <div className="container-page flex items-center justify-between gap-6">
-        <a href="#top" aria-label="Under One Roof, back to top" className="text-[1.0625rem] sm:text-xl">
+        <a href={homeHref} aria-label={onHome ? 'Under One Roof, back to top' : 'Under One Roof home'} className="text-[1.0625rem] sm:text-xl">
           <Logo lockup="two-line" />
         </a>
-        <nav aria-label="Sections" className="hidden items-center gap-8 lg:flex">
-          {NAV_LINKS.map((link) => (
+        <nav aria-label="Sections" className="hidden items-center gap-4 lg:flex xl:gap-8">
+          {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -52,6 +56,8 @@ export function SiteHeader({ joinHref, joinLabel, facts, contact, hostPhoto }: S
             </a>
           </Button>
           <SiteMenu
+            homeHref={homeHref}
+            links={links}
             joinHref={joinHref}
             joinLabel={joinLabel}
             facts={facts}
