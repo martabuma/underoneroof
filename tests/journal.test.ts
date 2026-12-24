@@ -4,6 +4,7 @@ import test from 'node:test'
 import { navigation } from '../src/components/SiteHeader/navLinks'
 import {
   articleJsonLd,
+  journalJsonLd,
   journalMetadata,
   journalSitemap,
   journalUrl,
@@ -45,15 +46,32 @@ test('article data preserves dates and text and uses the same URL as the share p
   assert.equal(data.author.name, article.author)
   assert.equal(data.datePublished, article.publishedAt)
   assert.equal(data.dateModified, article.updatedAt)
-  assert.equal(data.mainEntityOfPage, metadata.alternates?.canonical)
-  assert.equal(data.mainEntityOfPage, metadata.openGraph?.url)
+  assert.equal(data.mainEntityOfPage.url, metadata.alternates?.canonical)
+  assert.equal(data.mainEntityOfPage.url, metadata.openGraph?.url)
   assert.equal(data.image, undefined)
 })
 
 test('journal links return to the landing sections without changing home navigation', () => {
+  assert.ok(navigation(false, false).every((link) => link.href.startsWith('/#')))
   const links = navigation(true, false)
-  assert.deepEqual(links.map(link => link.href), [
-    '/#villa', '/#week', '/#community', '/#da-nang', '/#faq', '/journal',
-  ])
+  assert.deepEqual(
+    links.map((link) => link.href),
+    ['/#villa', '/#week', '/#community', '/#da-nang', '/#faq', '/journal'],
+  )
   assert.equal(navigation(true)[0].href, '#villa')
+})
+
+test('the public journal lists canonical articles, escapes text and uses the latest edit', () => {
+  const json = journalJsonLd([article, { ...article, slug: 'second', updatedAt: '2026-12-24' }])
+  assert.ok(!json.includes('<'))
+  const page = JSON.parse(json)
+  assert.equal(page.hasPart[0].url, journalUrl(article.slug))
+  assert.equal(page.dateModified, '2026-12-24T00:00:00.000Z')
+  assert.equal(page.isPartOf.url, siteUrl)
+  assert.deepEqual(
+    JSON.parse(articleJsonLd(article)).mainEntityOfPage.breadcrumb.itemListElement.map(
+      (link: { item: string }) => link.item,
+    ),
+    [siteUrl, journalUrl(), journalUrl(article.slug)],
+  )
 })

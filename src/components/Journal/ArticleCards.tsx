@@ -1,19 +1,15 @@
 import Link from 'next/link'
 
 import { MediaImage } from '@/components/ui/MediaImage'
+import { formatArticleDate } from '@/lib/content/format'
 import { articlePath } from '@/lib/content/journal'
 import { asMedia } from '@/lib/content/media'
 import type { Article } from '@/payload-types'
 
 type Card = Pick<Article, 'slug' | 'title' | 'cover' | 'summary' | 'publishedAt'>
 
-const formatter = new Intl.DateTimeFormat('en-GB', {
-  dateStyle: 'long',
-  timeZone: 'Asia/Ho_Chi_Minh',
-})
-
 export function ArticleDate({ date }: { date: Article['publishedAt'] }) {
-  return date ? <time dateTime={date}>{formatter.format(new Date(date))}</time> : null
+  return date ? <time dateTime={date}>{formatArticleDate(date)}</time> : null
 }
 
 export function ArticleCards({

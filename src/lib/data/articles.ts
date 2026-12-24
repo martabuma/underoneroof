@@ -1,4 +1,5 @@
 import config from '@payload-config'
+import { headers } from 'next/headers'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
@@ -37,3 +38,18 @@ export const getArticle = cache(async (slug: string) => {
   })
   return result.docs[0]
 })
+
+export async function getArticlePreview(id: number) {
+  const payload = await getPayload({ config })
+  const { user } = await payload.auth({ headers: await headers() })
+  if (!user) return null
+  return payload.findByID({
+    collection: 'articles',
+    id,
+    user,
+    overrideAccess: false,
+    draft: true,
+    depth: 1,
+    disableErrors: true,
+  })
+}

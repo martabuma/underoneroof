@@ -1,31 +1,19 @@
-import config from '@payload-config'
-import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
-import { getPayload } from 'payload'
 
 import { JournalFrame } from '@/components/Journal/JournalFrame'
 import { ArticleView } from '@/components/Journal/ArticleView'
+import { getArticlePreview, getArticles } from '@/lib/data/articles'
 
 export const metadata = { title: 'Private preview', robots: { index: false, follow: false } }
 
 export default async function PreviewPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   if (!/^[1-9]\d*$/.test(id) || !Number.isSafeInteger(Number(id))) notFound()
-  const payload = await getPayload({ config })
-  const { user } = await payload.auth({ headers: await headers() })
-  if (!user) notFound()
-  const article = await payload.findByID({
-    collection: 'articles',
-    id: Number(id),
-    user,
-    overrideAccess: false,
-    draft: true,
-    depth: 1,
-    disableErrors: true,
-  })
+  const article = await getArticlePreview(Number(id))
   if (!article) notFound()
+  const published = await getArticles(1)
   return (
-    <JournalFrame>
+    <JournalFrame hasJournal={published.length > 0}>
       <ArticleView article={article} preview />
     </JournalFrame>
   )

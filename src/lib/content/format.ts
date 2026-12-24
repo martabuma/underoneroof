@@ -21,3 +21,12 @@ export function formatDateRange(start: string | null | undefined, end: string | 
   if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) return null
   return `${DATE_FORMAT.format(from)} – ${DATE_FORMAT_YEAR.format(to)}`
 }
+
+const ARTICLE_DATE = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long',
+  timeZone: 'Asia/Ho_Chi_Minh',
+})
+
+export function formatArticleDate(date: string) {
+  return ARTICLE_DATE.format(new Date(date))
+}
